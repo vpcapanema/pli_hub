@@ -1,0 +1,17 @@
+WEBVTT
+
+00:00.000 --> 00:08.000
+AHP Tool Calculator — Calcula pesos relativos de critérios a partir de julgamentos pareados pelo Processo de Análise Hierárquica.
+
+00:08.000 --> 00:16.000
+Etapa 1 — Defina a quantidade e os nomes dos critérios.
+
+00:16.000 --> 00:24.000
+Etapa 2 — Insira julgamentos pela matriz ou pelo formulário na escala de Saaty, ou importe uma matriz CSV/JSON.
+
+00:24.000 --> 00:32.000
+Etapa 3 — Revise pesos e consistência e exporte os resultados nos formatos disponíveis.
+
+00:32.000 --> 00:40.000
+O que observar — Os pesos refletem os julgamentos. No código consultado, a tabela de referência da razão de consistência vai até 14 critérios, embora a entrada manual permita até 20.
+

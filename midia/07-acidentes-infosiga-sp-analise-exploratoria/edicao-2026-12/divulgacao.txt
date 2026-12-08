@@ -1,0 +1,15 @@
+Acidentes Infosiga SP — PLI/SP 2050
+
+Chamada curta
+Explora sinistros, vítimas e veículos registrados pelo Infosiga e sua distribuição no território paulista. https://56.125.163.194/sigma-apps/infosiga
+
+Texto para portal ou boletim
+Explora sinistros, vítimas e veículos registrados pelo Infosiga e sua distribuição no território paulista. Apoia o diagnóstico de segurança viária do PLI e a seleção de corredores que merecem investigação por equipes estaduais e pela SEMIL. Os 90 dias mais recentes são preliminares. A análise rodoviária depende da geolocalização e da geometria disponível. As classes de criticidade são relativas ao recorte e carecem de normalização pela exposição ao tráfego.
+
+Como começar
+1. Abra o painel temático ou a análise geográfica.
+2. Filtre por período, evento, indicador, município, trecho, rodovia ou administração, conforme a visualização.
+3. Consulte mapas, rankings e séries e exporte tabelas ou dados geográficos para revisão.
+
+Fonte técnica
+https://github.com/vpcapanema/acidentes_infosiga_analise_exploratoria/blob/7f461b4/README.md

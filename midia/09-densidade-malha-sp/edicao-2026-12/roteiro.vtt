@@ -1,0 +1,17 @@
+WEBVTT
+
+00:00.000 --> 00:08.000
+Densidade Malha SP — Descreve a distribuição e a densidade da infraestrutura rodoviária paulista em diferentes recortes territoriais.
+
+00:08.000 --> 00:16.000
+Etapa 1 — Abra o relatório e selecione o painel de resultados.
+
+00:16.000 --> 00:24.000
+Etapa 2 — Escolha o recorte (municípios, regiões ou grupos ZEE) e filtre por administração, tipo de rodovia, pista ou urbanização.
+
+00:24.000 --> 00:32.000
+Etapa 3 — Compare mapa, ranking e tabela. Confira extensão, km/km² e km por 10 mil habitantes e exporte a tabela em CSV.
+
+00:32.000 --> 00:40.000
+O que observar — O cadastro inclui segmentos planejados e sobreposições. A densidade não mede conectividade, pavimento, congestionamento nem tempo de acesso. Os grupos ZEE usam aproximação por interseção municipal.
+

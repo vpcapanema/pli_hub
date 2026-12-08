@@ -1,0 +1,15 @@
+Quociente Vocacional — PLI/SP — PLI/SP 2050
+
+Chamada curta
+Compara a especialização relativa de municípios por atividade ou variável econômica, usando um território de referência. https://56.125.163.194/shiny/qv/
+
+Texto para portal ou boletim
+Compara a especialização relativa de municípios por atividade ou variável econômica, usando um território de referência. Apoia o diagnóstico produtivo territorial do PLI e subsidia a leitura de cadeias econômicas relevantes para a logística estadual pela SEMIL e equipes do Governo de São Paulo. O resultado é sensível à base, à variável e à referência. A RAIS cobre emprego formal. Especialização relativa pode ocorrer mesmo com volume reduzido.
+
+Como começar
+1. Escolha uma base de emprego formal ou produção, a variável, o período e a referência estadual ou nacional.
+2. Pré-processe a seleção, desenhe a região de interesse para selecionar municípios e calcule o QV.
+3. Compare QV final e sua variação no gráfico por atividade e consulte a variação absoluta da variável no mapa.
+
+Fonte técnica
+https://56.125.163.194/shiny/qv/

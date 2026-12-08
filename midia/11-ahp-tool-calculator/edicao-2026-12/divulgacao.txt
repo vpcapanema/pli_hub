@@ -1,0 +1,15 @@
+AHP Tool Calculator — PLI/SP 2050
+
+Chamada curta
+Calcula pesos relativos de critérios a partir de julgamentos pareados pelo Processo de Análise Hierárquica. https://56.125.163.194/sigma-apps/ahp
+
+Texto para portal ou boletim
+Calcula pesos relativos de critérios a partir de julgamentos pareados pelo Processo de Análise Hierárquica. Apoia a ponderação de critérios na Meta 4.4 do TDR do PLI. Para SEMIL e equipes estaduais, explicita os julgamentos usados na priorização. Os pesos refletem os julgamentos. No código consultado, a tabela de referência da razão de consistência vai até 14 critérios, embora a entrada manual permita até 20.
+
+Como começar
+1. Defina a quantidade e os nomes dos critérios.
+2. Insira julgamentos pela matriz ou pelo formulário na escala de Saaty, ou importe uma matriz CSV/JSON.
+3. Revise pesos e consistência e exporte os resultados nos formatos disponíveis.
+
+Fonte técnica
+https://github.com/vpcapanema/ahp_tool_2_0/blob/main/step5-resultados.html

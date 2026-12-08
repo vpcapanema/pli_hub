@@ -1,0 +1,15 @@
+PLI-HazardTrack — PLI/SP 2050
+
+Chamada curta
+Monitora risco de movimentos de massa, inundações e incêndios com leitura da exposição rodoviária. https://56.125.163.194/pli-hazardtrack/
+
+Texto para portal ou boletim
+Monitora risco de movimentos de massa, inundações e incêndios com leitura da exposição rodoviária. Apoia o tema D11c_18 do PLI e a priorização da observação de trechos pela SEMIL, pelo DER-SP e por outras equipes estaduais. A geodinâmica cobre 809 unidades em quatro regiões do Litoral Norte, enquanto o produto de fogo tem cobertura estadual. Previsões e alertas exigem interpretação institucional. A documentação registra envio externo desativado.
+
+Como começar
+1. Escolha a camada de movimento de massa, inundação ou fogo.
+2. Localize o trecho no mapa e consulte seu painel de risco, horizonte e observações disponíveis.
+3. Use a documentação para interpretar níveis e distinguir monitoramento atual, previsões e histórico.
+
+Fonte técnica
+https://github.com/vpcapanema/pli_hazardtrack/blob/main/README.md

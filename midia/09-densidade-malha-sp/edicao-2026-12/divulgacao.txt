@@ -1,0 +1,15 @@
+Densidade Malha SP — PLI/SP 2050
+
+Chamada curta
+Descreve a distribuição e a densidade da infraestrutura rodoviária paulista em diferentes recortes territoriais. https://56.125.163.194/sigma-apps/densidade-malha
+
+Texto para portal ou boletim
+Descreve a distribuição e a densidade da infraestrutura rodoviária paulista em diferentes recortes territoriais. Subsidia o diagnóstico territorial do PLI e ajuda a SEMIL e o Governo de São Paulo a identificar diferenças de cobertura para aprofundamento em estudos de acessibilidade. O cadastro inclui segmentos planejados e sobreposições. A densidade não mede conectividade, pavimento, congestionamento nem tempo de acesso. Os grupos ZEE usam aproximação por interseção municipal.
+
+Como começar
+1. Abra o relatório e selecione o painel de resultados.
+2. Escolha o recorte (municípios, regiões ou grupos ZEE) e filtre por administração, tipo de rodovia, pista ou urbanização.
+3. Compare mapa, ranking e tabela. Confira extensão, km/km² e km por 10 mil habitantes e exporte a tabela em CSV.
+
+Fonte técnica
+https://github.com/vpcapanema/densidade_de_malha

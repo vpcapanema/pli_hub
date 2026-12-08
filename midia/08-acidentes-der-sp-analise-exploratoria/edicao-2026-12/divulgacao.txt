@@ -1,0 +1,15 @@
+Acidentes DER/SP — PLI/SP 2050
+
+Chamada curta
+Investiga a distribuição dos sinistros registrados na rede rodoviária estadual do DER-SP. https://56.125.163.194/sigma-apps/acidentes-der
+
+Texto para portal ou boletim
+Investiga a distribuição dos sinistros registrados na rede rodoviária estadual do DER-SP. Oferece subsídios ao PLI, à SEMIL e a equipes estaduais para localizar concentrações de ocorrências e priorizar estudos de segurança rodoviária. A análise cobre os registros do DER-SP no período disponível (2023–2025, com 2025 parcial na documentação). Contagens não controlam pelo volume de tráfego, e associações não estabelecem causalidade.
+
+Como começar
+1. Consulte o panorama e o resumo anual no portal.
+2. Abra o painel interativo ou compacto e compare recortes de tempo, rodovia, regional, quilômetro, sentido, gravidade e tipo.
+3. Confira definições e resultados no guia, relatório executivo e glossário.
+
+Fonte técnica
+https://github.com/vpcapanema/acidentes_der_analise_exploratoria/tree/30274a7

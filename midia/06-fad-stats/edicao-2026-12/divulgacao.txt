@@ -1,0 +1,15 @@
+FAD-Stats 2.0 — PLI/SP 2050
+
+Chamada curta
+Explora dados oficiais de produção, comércio exterior, emprego formal e transporte ferroviário, em séries e mapas. https://56.125.163.194/fad-stats/
+
+Texto para portal ou boletim
+Explora dados oficiais de produção, comércio exterior, emprego formal e transporte ferroviário, em séries e mapas. Subsidia a caracterização socioeconômica do D-2 e a leitura de cadeias produtivas, empregos e fluxos logísticos pelas equipes do PLI, da SEMIL e do Estado. A cobertura depende da fonte. Consultas municipais exigem UF-base. Cruzamentos são descritivos e exigem conferir unidades e escalas antes de interpretar associações.
+
+Como começar
+1. Escolha análise de uma fonte ou cruzamento entre bases.
+2. Selecione pesquisa, variável, período e território disponíveis.
+3. Consulte gráficos, mapas e estatísticas e exporte em PNG, CSV, XLSX, PDF ou JSON.
+
+Fonte técnica
+https://github.com/vpcapanema/fadstats2/blob/63d2df0/frontend/ajuda.html

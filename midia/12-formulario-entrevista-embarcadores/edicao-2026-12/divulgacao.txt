@@ -1,0 +1,15 @@
+Formulário de Entrevista com Embarcadores — PLI/SP 2050
+
+Chamada curta
+Estrutura entrevistas para caracterizar produtos, percursos, transporte e fatores que influenciam decisões logísticas. https://56.125.163.194/sigma-apps/formulario-embarcadores
+
+Texto para portal ou boletim
+Estrutura entrevistas para caracterizar produtos, percursos, transporte e fatores que influenciam decisões logísticas. A coleta subsidia as matrizes multimodais de origem e destino do D-4 e o diagnóstico de gargalos pelo PLI, pela SEMIL e pelo Governo de São Paulo. A qualidade depende da cobertura das entrevistas e da precisão das declarações. Use dados demonstrativos ao divulgar a interface e trate informações pessoais e comerciais conforme o protocolo da pesquisa.
+
+Como começar
+1. Identifique entrevistado, empresa e responsável pelo preenchimento.
+2. Registre produtos, movimentação anual, origens, destinos, distâncias e modais. Detalhe a operação do produto principal.
+3. Revise fatores da escolha modal e gargalos, valide o formulário e gere cópias em PDF ou Excel conforme o fluxo.
+
+Fonte técnica
+https://github.com/vpcapanema/sistema_formularios_entrevista/blob/cd784a2/frontend/html/instrucoes.html

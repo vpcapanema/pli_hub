@@ -1,0 +1,15 @@
+PLI Smart Router — PLI/SP 2050
+
+Chamada curta
+Calcula rotas rodoviárias e compara a exposição do trajeto a adversidades registradas no território. https://56.125.163.194/smart-router/
+
+Texto para portal ou boletim
+Calcula rotas rodoviárias e compara a exposição do trajeto a adversidades registradas no território. Ajuda o PLI, a SEMIL e equipes estaduais a estudar acessibilidade, continuidade logística e exposição a riscos nos corredores rodoviários. Usa perfil rodoviário. Tempos são estimados, a cobertura depende das fontes e uma alternativa vantajosa pode não existir. O resultado requer validação operacional quando usado em campo.
+
+Como começar
+1. Informe origem e destino por busca, coordenadas ou seleção no mapa.
+2. Ative as camadas de interesse e calcule a rota rodoviária.
+3. Compare distância, duração estimada, severidade e exposição entre a referência e as alternativas Smart disponíveis.
+
+Fonte técnica
+https://github.com/vpcapanema/pli_smartrouter

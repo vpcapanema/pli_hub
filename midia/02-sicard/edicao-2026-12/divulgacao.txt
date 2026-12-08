@@ -1,0 +1,15 @@
+SICARD — PLI/SP 2050
+
+Chamada curta
+Sistema Inteligente de Cadastro e Ranking de Demandas para registrar, analisar e hierarquizar propostas. https://56.125.163.194/sicard/
+
+Texto para portal ou boletim
+Sistema Inteligente de Cadastro e Ranking de Demandas para registrar, analisar e hierarquizar propostas. Apoia a SLT nas metas 4.1–4.4 do PLI. A triagem territorial e a documentação dos critérios oferecem subsídios à SEMIL e a outros órgãos estaduais na análise de intervenções. Os resultados dependem da disponibilidade das camadas, de critérios e dos julgamentos. A triagem tem finalidade analítica. Os fluxos restritos e a execução das demandas exigem verificação com perfis autorizados.
+
+Como começar
+1. Cadastre uma demanda de plano, programa ou projeto no MOCAD e acompanhe sua tramitação.
+2. Em perfil autorizado, avalie a elegibilidade territorial e a favorabilidade, faça ajustes e documente os julgamentos AHP no MAD.
+3. Consulte os rankings e as informações de acompanhamento disponíveis na área pública.
+
+Fonte técnica
+https://github.com/vpcapanema/pli_hub/blob/master/apresentacao/detalhes.json

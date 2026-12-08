@@ -1,0 +1,35 @@
+CONTEÚDOS DO ECOSSISTEMA PLI | 21/10/2026
+
+Sete pacotes complementados: apresentações revisadas, fichas A4, guias técnicos de seis páginas, carrosséis de oito peças, formatos gráficos, textos por canal, FAQ e glossário.
+
+SIGMA-PLI: 65 arquivos no pacote.
+PLI Smart Router: 70 arquivos no pacote.
+PLI Reporta: 67 arquivos no pacote.
+PLI HazardTrack: 67 arquivos no pacote.
+Acidentes Infosiga SP: 67 arquivos no pacote.
+Acidentes DER SP: 67 arquivos no pacote.
+Calculadora de Aderência 2.0: 67 arquivos no pacote.
+
+SICARD: pacote existente preservado.
+SIGMA: vídeo reprovado retirado da página e do ZIP; revisão adiada.
+
+PENDÊNCIAS SICARD
+Pendências dos tutoriais SICARD — atualizado em 21/10/2026
+
+PENDÊNCIAS DE CONTEÚDO CONFIRMADAS PELO USUÁRIO
+
+1. Fase 2 — Favorabilidade territorial: completar o tutorial. A versão atual mostra a preparação das camadas de grade e rede e termina na bancada; não demonstra o cálculo completo e a conferência dos resultados. Confirmar o fluxo real antes de gravar.
+2. Fase 3 — Priorização: completar/revisar o tutorial conforme orientação do usuário. Já existe “Calculando o índice de priorização”; sua existência e a correção do cursor não representam aprovação da cobertura funcional. Confirmar as etapas faltantes antes de gravar.
+3. Extração de atributos: completar/revisar os dois vídeos, “Preparando uma extração de atributos” e “Consultando e exportando uma extração de atributos”. A preparação atual termina com a composição na bancada. Demonstrar a execução e os resultados conforme o fluxo real a ser confirmado.
+
+PENDÊNCIA ANTERIOR MANTIDA
+
+4. Fase 1 — “Analisando a elegibilidade territorial”: refazer após orientação, conforme solicitação anterior. Não foi cancelada pelas revisões de duração e cursor.
+
+CONDIÇÕES PARA A PRÓXIMA REVISÃO
+
+Vídeos para computador, Full HD, até 45 segundos (limite, não duração obrigatória), sem prolongar telas estáticas. Títulos em gerúndio, legendas descritivas, seta tradicional e cliques sobre os alvos. Conferir previamente o fluxo real da página, os status de domínio e a tela final do resultado. Usar simulações autorizadas quando necessário. Vídeos mobile continuam adiados.
+
+REVISÕES TÉCNICAS CONCLUÍDAS
+
+Os 16 vídeos da galeria receberam ajuste de duração e revisão do cursor, com 170 cliques conferidos. Essas correções técnicas não encerram as pendências de conteúdo acima.

@@ -1,0 +1,17 @@
+WEBVTT
+
+00:00.000 --> 00:08.000
+Calculadora de Aderência de Indicadores 2.0 — Avalia se um indicador representa adequadamente o fenômeno de interesse e documenta a classificação.
+
+00:08.000 --> 00:16.000
+Etapa 1 — Identifique avaliador e objeto. Cadastre os indicadores manualmente ou importe a ficha CSV.
+
+00:16.000 --> 00:24.000
+Etapa 2 — Atribua notas de 0 a 5 pelas rubricas dos sete critérios e justifique notas 0, 1 e 5.
+
+00:24.000 --> 00:32.000
+Etapa 3 — Revise a classificação, a média ponderada e a sensibilidade. Exporte os resultados em CSV ou JSON.
+
+00:32.000 --> 00:40.000
+O que observar — A avaliação depende do julgamento e das evidências informadas. A sensibilidade varia uma nota por vez, em ±1. A sessão fica no navegador.
+

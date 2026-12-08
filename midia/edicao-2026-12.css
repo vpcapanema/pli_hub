@@ -1,0 +1,34 @@
+:root{color-scheme:light;--ink:#102c39;--muted:#425d66;--paper:#eff5f3;--line:#c2d4d4;--white:#fff;--accent:#086748}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:1.0625rem/1.6 system-ui,sans-serif}
+.shell{max-width:73rem;margin:auto;padding:0 1.5rem}
+.skip{position:absolute;top:0;left:-1000px;background:white;padding:.7rem;z-index:2}.skip:focus{left:0}
+header{background:var(--ink);color:#f6fffa;padding:1.45rem 0 2.7rem}
+nav{display:flex;flex-wrap:wrap;gap:.55rem 1.5rem}
+header a{color:#aee9c8}
+h1,h2,h3{line-height:1.18;text-wrap:balance}
+h1{font-size:clamp(2.2rem,5vw,4.4rem);letter-spacing:-.04em;margin:2rem 0 .55rem}
+h2{font-size:clamp(1.55rem,3vw,2.2rem);margin:2.1rem 0 .8rem}
+h3{font-size:1.24rem;margin:.3rem 0 .75rem}
+header p{max-width:65ch;margin:.6rem 0}
+main{padding-top:2rem!important;padding-bottom:2.3rem!important}
+article>p,article>ol,article>ul{max-width:73ch}
+a{color:var(--accent);text-underline-offset:.17em}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible{outline:3px solid #ce8215;outline-offset:4px}
+img,video{max-width:100%;height:auto;border-radius:.45rem}
+video{width:min(100%,53rem);background:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:1rem}
+.card,.feature{border:1px solid var(--line);background:var(--white);border-radius:.65rem;padding:1.45rem}
+.card{display:flex;flex-direction:column}.card p:last-child{margin-top:auto;margin-bottom:0}
+.feature{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;align-items:center}.feature h2{margin-top:.35rem}
+.section-nav{padding:1.2rem 0 0}
+.links{display:flex;flex-wrap:wrap;gap:.65rem}
+.links a{display:inline-block;border:1px solid #227d60;border-radius:.35rem;padding:.52rem .8rem;text-decoration:none;font-weight:650}
+.links a:hover{background:#d8eee4}
+.tablewrap{overflow:auto}
+table{width:100%;border-collapse:collapse;background:white}
+th,td{text-align:left;padding:.7rem;border-bottom:1px solid var(--line);vertical-align:top}
+thead{background:var(--ink);color:white}
+footer{color:var(--muted);border-top:1px solid var(--line);padding-top:1rem!important;padding-bottom:2rem!important}
+@media(max-width:680px){.feature{grid-template-columns:1fr}.shell{padding-left:1rem;padding-right:1rem}}

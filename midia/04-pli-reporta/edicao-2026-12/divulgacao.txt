@@ -1,0 +1,15 @@
+PLI Reporta — PLI/SP 2050
+
+Chamada curta
+Registra ocorrências viárias e manifestações cidadãs com localização e evidências. https://56.125.163.194/pli-reporta/
+
+Texto para portal ou boletim
+Registra ocorrências viárias e manifestações cidadãs com localização e evidências. Complementa o diagnóstico viário do PLI com observações de campo e pode apoiar triagem e coordenação entre equipes estaduais, SEMIL, DER e municípios. Cobertura depende da participação, da precisão da localização e das regras de publicação. O mapa é uma seleção de registros elegíveis. Integrações disponíveis na API dependem de adoção operacional.
+
+Como começar
+1. Selecione o tipo de ocorrência ou manifestação.
+2. Informe a localização e a evidência exigida pela categoria, confirme o ponto e envie quando estiver em segurança.
+3. Acompanhe a referência do registro e consulte as ocorrências elegíveis no mapa público.
+
+Fonte técnica
+https://github.com/vpcapanema/pli_reporta/blob/8459137/docs/MATRIZ_STATUS_VISIBILIDADE.md

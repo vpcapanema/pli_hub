@@ -1,0 +1,15 @@
+Calculadora de Aderência de Indicadores 2.0 — PLI/SP 2050
+
+Chamada curta
+Avalia se um indicador representa adequadamente o fenômeno de interesse e documenta a classificação. https://56.125.163.194/sigma-apps/calculadora-aderencia
+
+Texto para portal ou boletim
+Avalia se um indicador representa adequadamente o fenômeno de interesse e documenta a classificação. Padroniza a seleção e a revisão de métricas de diagnóstico e monitoramento para o PLI, a SEMIL e equipes estaduais. A avaliação depende do julgamento e das evidências informadas. A sensibilidade varia uma nota por vez, em ±1. A sessão fica no navegador.
+
+Como começar
+1. Identifique avaliador e objeto. Cadastre os indicadores manualmente ou importe a ficha CSV.
+2. Atribua notas de 0 a 5 pelas rubricas dos sete critérios e justifique notas 0, 1 e 5.
+3. Revise a classificação, a média ponderada e a sensibilidade. Exporte os resultados em CSV ou JSON.
+
+Fonte técnica
+https://github.com/vpcapanema/calculadora_aderencia_indicadores_2_0/tree/8f858fe

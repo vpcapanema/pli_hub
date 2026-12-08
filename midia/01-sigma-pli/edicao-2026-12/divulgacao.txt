@@ -1,0 +1,15 @@
+SIGMA-PLI — PLI/SP 2050
+
+Chamada curta
+Catálogo e plataforma de gestão do legado de dados técnicos do PLI/SP 2050. https://56.125.163.194/
+
+Texto para portal ou boletim
+Catálogo e plataforma de gestão do legado de dados técnicos do PLI/SP 2050. Apoia a continuidade do acervo técnico do PLI (D-17) e a descoberta, rastreabilidade e reutilização de dados pelas equipes da SEMIL e do Governo de São Paulo. A entrada pública confirma a tela de acesso. As funções após login foram descritas com base no código e na documentação. Cobertura, atualização e permissões variam por fonte.
+
+Como começar
+1. Cadastre-se ou acesse a plataforma com um perfil autorizado.
+2. Localize conjuntos de dados, metadados ou arquivos e consulte a documentação.
+3. Explore relações no grafo e consulte camadas espaciais ou painéis conforme o perfil.
+
+Fonte técnica
+https://github.com/vpcapanema/sigma_pli/blob/main/README.md

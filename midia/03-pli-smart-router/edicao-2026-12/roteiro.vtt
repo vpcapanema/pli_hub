@@ -1,0 +1,17 @@
+WEBVTT
+
+00:00.000 --> 00:08.000
+PLI Smart Router — Calcula rotas rodoviárias e compara a exposição do trajeto a adversidades registradas no território.
+
+00:08.000 --> 00:16.000
+Etapa 1 — Informe origem e destino por busca, coordenadas ou seleção no mapa.
+
+00:16.000 --> 00:24.000
+Etapa 2 — Ative as camadas de interesse e calcule a rota rodoviária.
+
+00:24.000 --> 00:32.000
+Etapa 3 — Compare distância, duração estimada, severidade e exposição entre a referência e as alternativas Smart disponíveis.
+
+00:32.000 --> 00:40.000
+O que observar — Usa perfil rodoviário. Tempos são estimados, a cobertura depende das fontes e uma alternativa vantajosa pode não existir. O resultado requer validação operacional quando usado em campo.
+

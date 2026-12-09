@@ -81,3 +81,16 @@ No navegador, recarregue uma vez com Ctrl+Shift+R.
 docker compose up -d --build   # http://localhost:8080/pli-hub/
 docker compose down
 ```
+
+## Aplicacoes estaticas em /sigma-apps/
+
+O Nginx da VM serve os arquivos preparados em `/var/www/pli-static`.
+No checkout do Hub na VM, use `bash deploy/sync-static-apps.sh all` para
+preparar a primeira publicacao. Depois use `bash deploy/sync-static-apps.sh --activate`
+para aplicar o snippet de rotas e testar o Nginx. O snippet anterior e restaurado
+se a validacao ou o reload falhar.
+
+Nos deploys seguintes, execute `bash deploy/sync-static-apps.sh <slug>`. O script
+busca a branch de producao da aplicacao no GitHub e informa o SHA publicado.
+As rotas existentes preservam seus enderecos. O Sistema de Apoio a Decisao
+fica em `/sigma-apps/apoio-decisao` apos ativacao do snippet.

@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+export GIT_TERMINAL_PROMPT=0
 root=/var/www/pli-static
 hub=$(cd "$(dirname "$0")/.." && pwd)
 mode=${1:-all}
@@ -19,7 +20,7 @@ flock -x 9
 
 if [[ $mode == --activate ]]; then
     target=/etc/nginx/snippets/github-pages-apps-subpath.conf
-    for slug in infosiga acidentes-der densidade-malha calculadora-aderencia ahp apoio-decisao; do
+    for slug in infosiga acidentes-der densidade-malha calculadora-aderencia ahp; do
         [[ -d "$root/$slug" ]] || { echo "Release ausente: $slug" >&2; exit 1; }
     done
     active_config=$(sudo nginx -T 2>&1)
@@ -74,4 +75,6 @@ publish acidentes-der acidentes_der_analise_exploratoria main . index.html ':(gl
 publish densidade-malha densidade_de_malha main relatorio index.html
 publish calculadora-aderencia calculadora_aderencia_indicadores_2_0 master . home.html ':(glob)*.html' exemplos scripts styles templates_modelo
 publish ahp ahp_tool_2_0 main . sigma-ahp.html ':(glob)*.html' ':(glob)*.css' ':(glob)*.csv' ':(glob)*.json' ':(glob)*.xlsx' assets img_folder js templates_modelo
-publish apoio-decisao sistema_apoio_a_tomada_de_decisao main . index.html index.html style_global_reset_base.css templates
+if [[ $mode == apoio-decisao ]]; then
+    publish apoio-decisao sistema_apoio_a_tomada_de_decisao main . index.html index.html style_global_reset_base.css templates
+fi

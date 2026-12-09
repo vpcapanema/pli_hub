@@ -92,5 +92,7 @@ se a validacao ou o reload falhar.
 
 Nos deploys seguintes, execute `bash deploy/sync-static-apps.sh <slug>`. O script
 busca a branch de producao da aplicacao no GitHub e informa o SHA publicado.
-As rotas existentes preservam seus enderecos. O Sistema de Apoio a Decisao
-fica em `/sigma-apps/apoio-decisao` apos ativacao do snippet.
+As rotas existentes preservam seus enderecos. Para publicar o Sistema de Apoio
+a Decisao, configure acesso Git de leitura ao repositorio privado na VM e
+execute `bash deploy/sync-static-apps.sh apoio-decisao`. A rota correspondente
+e `/sigma-apps/apoio-decisao`.

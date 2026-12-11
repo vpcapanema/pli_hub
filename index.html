@@ -317,7 +317,7 @@
       /* CARDS */
       .cards-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr));
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--card-min-width)), 1fr));
         gap: .65rem;
       }
 
@@ -339,39 +339,49 @@
       .application-heading {
         display: grid;
         grid-template-columns: auto minmax(0, 1fr);
-        align-items: center;
         align-content: center;
-        column-gap: .5rem;
-        overflow-wrap: anywhere;
-        min-height: 4.75rem;
+        gap: .5rem;
         padding: .55rem .65rem;
         color: #fff;
         background: var(--card-heading);
       }
       .application-heading .app-mark {
-        grid-row: span 2;
-        display: block;
-        width: 2.25rem;
-        height: 2.25rem;
-        object-fit: contain;
+        position: relative;
+        align-self: stretch;
+        aspect-ratio: 1;
         border: 1px solid #fff;
         border-radius: .55rem;
+        overflow: hidden;
       }
-      .application-heading .app-mark[src$=".svg"] { padding: .28rem; }
+      .app-mark img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+      .app-mark img[src$=".svg"] { padding: .25rem; }
+      .application-label { min-width: 0; }
       .application-name {
         margin: 0;
         font-size: .97rem;
         font-weight: 700;
-        line-height: 1.23;
+        line-height: 1.05;
+        letter-spacing: -.01em;
+        overflow-wrap: anywhere;
         font-synthesis: none;
       }
       .application-title-accent { color: #61ce70; }
       .application-subtitle {
         margin: 0;
         color: #bcd3da;
-        font: 500 .72rem/1.32 Montserrat, sans-serif;
-        letter-spacing: .09em;
+        font: 500 .65rem/1.32 Montserrat, sans-serif;
+        letter-spacing: .065em;
         text-transform: uppercase;
+        white-space: nowrap;
+        overflow-x: auto;
+        scrollbar-width: thin;
+        scrollbar-color: #7291a6 transparent;
       }
       .application-subtitle::before {
         content: "";
@@ -408,7 +418,12 @@
       .application-results dt { color: var(--card-text); font-weight: 780; font-size: .8rem; line-height: 1.23; }
       .application-results dd { margin: .18rem 0 0; color: #415b64; font-size: .72rem; line-height: 1.26; }
 
-      .application-grid { grid-auto-rows: 1fr; }
+      .application-grid {
+        --card-min-width: 19rem;
+        grid-auto-rows: 1fr;
+        max-width: 93rem;
+      }
+      .application-grid[data-theme="major"] { --card-min-width: 35rem; }
       a.application-card { text-decoration: none; color: inherit; }
       a.application-card:focus-visible { outline: 3px solid #a45e16; outline-offset: 2px; }
       a.application-card:hover, a.application-card:focus-visible {
@@ -423,10 +438,6 @@
       a.application-card .application-results { border-bottom: 0; }
 
       @container (min-width: 58rem) {
-        .application-grid {
-          grid-template-columns: repeat(6, minmax(0, 1fr));
-          max-width: 93rem;
-        }
         @supports (grid-template-rows: subgrid) {
           .application-grid { grid-auto-rows: auto auto 1fr auto; }
           .application-card {
@@ -436,13 +447,16 @@
             row-gap: 0;
           }
         }
-        .application-heading { min-height: 6rem; align-content: start; column-gap: .4rem; }
-        .application-name { font-size: .89rem; }
-        .application-subtitle { grid-column: 1 / -1; font-size: .65rem; letter-spacing: .065em; }
-        .application-heading .app-mark { grid-row: auto; width: 2rem; height: 2rem; }
-        .application-heading .app-mark[src$=".svg"] { padding: .25rem; }
         .application-results dl { grid-template-columns: minmax(0, 1fr); gap: .28rem; }
         .application-results dl > div { padding: .29rem .38rem; }
+      }
+
+      @container (60.65rem <= width < 70.65rem) {
+        .application-grid[data-theme="major"] { --card-min-width: 30rem; }
+        .application-grid[data-theme="major"] .application-subtitle {
+          font-size: .6rem;
+          letter-spacing: .015em;
+        }
       }
 
       @media (max-width: 580px) {
@@ -879,13 +893,16 @@
         section.appendChild(head);
         const grid = document.createElement('div');
         grid.className = 'cards-grid application-grid';
+        grid.dataset.theme = theme.id;
         apps.forEach((app, i) => {
           const card = document.createElement('a');
           card.className = 'application-card';
           card.href = app.url;
           card.target = '_blank';
           card.rel = 'noopener';
+          const subtitleId = `subtitle-${theme.id}-${i}`;
           card.setAttribute('aria-label', `Abrir ${app.name}`);
+          card.setAttribute('aria-describedby', subtitleId);
           card.style.animationDelay = `${i * 35}ms`;
           const resources = app.resources.map(([title, description]) =>
             `<div><dt>${title}</dt><dd>${description}</dd></div>`
@@ -895,9 +912,13 @@
             : app.name;
           card.innerHTML = `
             <div class="application-heading">
-              <img class="app-mark" src="./icons/aplicacoes/${app.iconAsset}" alt="" width="36" height="36" decoding="async">
-              <h3 class="application-name">${title}</h3>
-              <p class="application-subtitle">${app.subtitle}</p>
+              <div class="app-mark">
+                <img src="./icons/aplicacoes/${app.iconAsset}" alt="" width="40" height="40" decoding="async">
+              </div>
+              <div class="application-label">
+                <h3 class="application-name">${title}</h3>
+                <p class="application-subtitle" id="${subtitleId}">${app.subtitle}</p>
+              </div>
             </div>
             <div class="application-media">
               <img class="application-image" src="./imagens/aplicacoes/${app.image}" alt="${app.imageAlt}" width="720" height="405" loading="lazy" decoding="async">
@@ -946,7 +967,7 @@
     render();
 
     if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js?v=20261211b', { scope: './' }).catch(() => {}); });
+      window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js?v=20261211c', { scope: './' }).catch(() => {}); });
     }
     </script>
   </body>

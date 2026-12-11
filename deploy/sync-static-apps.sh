@@ -73,8 +73,8 @@ publish() {
 publish infosiga acidentes_infosiga_analise_exploratoria main docs index.html
 publish acidentes-der acidentes_der_analise_exploratoria main . index.html ':(glob)*.html' static
 publish densidade-malha densidade_de_malha main relatorio index.html
-publish calculadora-aderencia calculadora_aderencia_indicadores_2_0 master . home.html ':(glob)*.html' exemplos scripts styles templates_modelo
-publish ahp ahp_tool_2_0 main . sigma-ahp.html ':(glob)*.html' ':(glob)*.css' ':(glob)*.csv' ':(glob)*.json' ':(glob)*.xlsx' assets img_folder js templates_modelo
+publish calculadora-aderencia calculadora_aderencia_indicadores_2_0 master . home.html ':(glob)*.html' exemplos scripts styles templates_modelo identidade-visual
+publish ahp ahp_tool_2_0 main . sigma-ahp.html ':(glob)*.html' ':(glob)*.css' ':(glob)*.csv' ':(glob)*.json' ':(glob)*.xlsx' assets img_folder js templates_modelo identidade-visual
 if [[ $mode == apoio-decisao ]]; then
     publish apoio-decisao sistema_apoio_a_tomada_de_decisao main . index.html index.html style_global_reset_base.css templates
 fi

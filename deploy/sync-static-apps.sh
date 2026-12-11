@@ -71,7 +71,7 @@ publish() {
 }
 
 publish infosiga acidentes_infosiga_analise_exploratoria main docs index.html
-publish acidentes-der acidentes_der_analise_exploratoria main . index.html ':(glob)*.html' static referencias identidade-visual
+publish acidentes-der acidentes_der_analise_exploratoria main . index.html ':(glob)*.html' static referencias identidade-visual RELATORIO_DETALHADO.txt RESUMO_FINAL.txt dados_completos.csv
 publish densidade-malha densidade_de_malha main relatorio index.html
 publish calculadora-aderencia calculadora_aderencia_indicadores_2_0 master . home.html ':(glob)*.html' exemplos scripts styles templates_modelo identidade-visual
 publish ahp ahp_tool_2_0 main . sigma-ahp.html ':(glob)*.html' ':(glob)*.css' ':(glob)*.csv' ':(glob)*.json' ':(glob)*.xlsx' assets img_folder js templates_modelo identidade-visual

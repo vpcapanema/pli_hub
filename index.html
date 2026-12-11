@@ -295,6 +295,7 @@
       .content-area {
         flex: 1;
         overflow-y: auto;
+        container-type: inline-size;
         padding: 1.1rem 1.25rem;
       }
       .content-area::-webkit-scrollbar { width: 5px; }
@@ -315,8 +316,8 @@
       /* CARDS */
       .cards-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
-        gap: .82rem;
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr));
+        gap: .65rem;
       }
 
       .application-card {
@@ -339,7 +340,7 @@
         display: flex;
         align-items: center;
         gap: .5rem;
-        padding: .6rem .75rem;
+        padding: .55rem .65rem;
         font-size: .97rem;
         line-height: 1.23;
         color: #fff;
@@ -349,14 +350,14 @@
       .application-name .app-mark {
         flex: none;
         display: block;
-        width: 2.5rem;
-        height: 2.5rem;
-        padding: .33rem;
+        width: 2.25rem;
+        height: 2.25rem;
+        padding: .28rem;
         object-fit: contain;
         border: 1px solid #7291a6;
         border-radius: .55rem;
       }
-      .application-media { padding: .75rem .8rem 0; }
+      .application-media { padding: .6rem .65rem 0; }
       .application-image {
         display: block;
         width: 100%;
@@ -366,7 +367,7 @@
         border-radius: .55rem;
         background: #edf3f6;
       }
-      .application-intro { padding: .65rem .75rem .75rem; flex: 1; }
+      .application-intro { padding: .56rem .65rem .65rem; flex: 1; }
       .application-intro p { margin: 0; font-size: .84rem; line-height: 1.5; }
       .application-intro .application-category, .application-results h4 {
         margin: 0 0 .3rem;
@@ -376,14 +377,14 @@
         font-weight: 790;
         color: #416069;
       }
-      .application-results { padding: .55rem .7rem .65rem; background: var(--card-tint); border-block: 1px solid var(--card-border); }
+      .application-results { padding: .5rem .6rem .58rem; background: var(--card-tint); border-block: 1px solid var(--card-border); }
       .application-results dl { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .38rem; margin: 0; }
       .application-results dl > div { background: #fff; border: 1px solid var(--card-border); border-radius: .53rem; padding: .39rem .46rem; }
       .application-results dt { color: var(--card-text); font-weight: 780; font-size: .8rem; line-height: 1.23; }
       .application-results dd { margin: .18rem 0 0; color: #415b64; font-size: .72rem; line-height: 1.26; }
 
       .application-grid { grid-auto-rows: 1fr; }
-      .application-grid .application-name { min-height: 4.45rem; font-weight: 700; }
+      .application-grid .application-name { min-height: 4.05rem; font-weight: 700; }
       a.application-card { text-decoration: none; color: inherit; }
       a.application-card:focus-visible { outline: 3px solid #a45e16; outline-offset: 2px; }
       a.application-card:hover, a.application-card:focus-visible {
@@ -397,8 +398,24 @@
       }
       a.application-card .application-results { border-bottom: 0; }
 
+      @container (min-width: 58rem) {
+        .application-grid {
+          grid-template-columns: repeat(6, minmax(0, 1fr));
+          max-width: 93rem;
+        }
+        .application-grid .application-name {
+          min-height: 4.65rem;
+          gap: .4rem;
+          font-size: .89rem;
+          overflow-wrap: anywhere;
+        }
+        .application-name .app-mark { width: 2rem; height: 2rem; padding: .25rem; }
+        .application-results dl { grid-template-columns: minmax(0, 1fr); gap: .28rem; }
+        .application-results dl > div { padding: .29rem .38rem; }
+      }
+
       @media (max-width: 580px) {
-        .application-image { width: 90%; margin-inline: auto; }
+        .application-image { width: 88%; margin-inline: auto; }
       }
 
       /* EMPTY */
@@ -502,9 +519,9 @@
 
     <script>
     const THEMES = [
-      { id:'major',    name:'Sistemas Maiores',                          dot:'#116593', gradient:'linear-gradient(90deg,#116593,#3ec26e)' },
-      { id:'analysis', name:'Análises Exploratórias',                    dot:'#f59e0b', gradient:'linear-gradient(90deg,#f59e0b,#ef4444)' },
-      { id:'tools',    name:'Ferramentas Analíticas e de Produção',      dot:'#3ec26e', gradient:'linear-gradient(90deg,#3ec26e,#0ea5e9)' },
+      { id:'major',    name:'Sistemas',                          dot:'#116593', gradient:'linear-gradient(90deg,#116593,#3ec26e)' },
+      { id:'analysis', name:'Análises exploratórias',                    dot:'#f59e0b', gradient:'linear-gradient(90deg,#f59e0b,#ef4444)' },
+      { id:'tools',    name:'Ferramentas',      dot:'#3ec26e', gradient:'linear-gradient(90deg,#3ec26e,#0ea5e9)' },
     ];
 
     const APPS = [
@@ -746,8 +763,7 @@
       tabs.appendChild(makePill('all', '#1c3d59', 'Todas', APPS.length));
       THEMES.forEach(th => {
         const count = APPS.filter(a => a.theme === th.id).length;
-        const short = th.name === 'Ferramentas Analíticas e de Produção' ? 'Ferramentas' : th.name;
-        tabs.appendChild(makePill(th.id, th.dot, short, count));
+        tabs.appendChild(makePill(th.id, th.dot, th.name, count));
       });
     }
 
@@ -765,9 +781,8 @@
       const el = document.getElementById('topbarStats');
       el.innerHTML = THEMES.map((th, i) => {
         const count = APPS.filter(a => a.theme === th.id).length;
-        const short = th.name.split(' ')[0];
         return (i > 0 ? '<div style="width:1px;height:20px;background:var(--border)"></div>' : '') +
-          `<div class="topbar-stat"><div class="ts-num" style="color:${th.dot}">${count}</div><div class="ts-lbl">${short}</div></div>`;
+          `<div class="topbar-stat"><div class="ts-num" style="color:${th.dot}">${count}</div><div class="ts-lbl">${th.name}</div></div>`;
       }).join('');
     }
 
@@ -856,7 +871,7 @@
     render();
 
     if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js?v=20261210f', { scope: './' }).catch(() => {}); });
+      window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js?v=20261210g', { scope: './' }).catch(() => {}); });
     }
     </script>
   </body>

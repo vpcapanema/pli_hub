@@ -1,4 +1,4 @@
-const CACHE_VERSION = "pli-hub-v15";
+const CACHE_VERSION = "pli-hub-v16";
 
 const PRECACHE = [
   "/pli-hub/",
@@ -19,6 +19,21 @@ const PRECACHE = [
   "/pli-hub/icons/aplicacoes/sicard.png",
   "/pli-hub/icons/aplicacoes/sigma.svg",
   "/pli-hub/icons/aplicacoes/smart-router.svg",
+  "/pli-hub/icons/aplicacoes/midia.svg",
+  "/pli-hub/imagens/aplicacoes/acidentes-der.jpg",
+  "/pli-hub/imagens/aplicacoes/aderencia.jpg",
+  "/pli-hub/imagens/aplicacoes/ahp.jpg",
+  "/pli-hub/imagens/aplicacoes/densidade.jpg",
+  "/pli-hub/imagens/aplicacoes/embarcadores.jpg",
+  "/pli-hub/imagens/aplicacoes/fad-stats.jpg",
+  "/pli-hub/imagens/aplicacoes/hazardtrack.jpg",
+  "/pli-hub/imagens/aplicacoes/infosiga.jpg",
+  "/pli-hub/imagens/aplicacoes/midia.jpg",
+  "/pli-hub/imagens/aplicacoes/quociente.jpg",
+  "/pli-hub/imagens/aplicacoes/reporta.jpg",
+  "/pli-hub/imagens/aplicacoes/sicard.jpg",
+  "/pli-hub/imagens/aplicacoes/sigma.jpg",
+  "/pli-hub/imagens/aplicacoes/smart-router.jpg",
   "/pli-hub/relatorios_d11.html",
   "/pli-hub/aderencia_d11c_09_e_d11c_18_tdr_pli.html",
   "/pli-hub/sumario_resultados_temas_d11.html",

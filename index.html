@@ -315,56 +315,88 @@
       /* CARDS */
       .cards-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
-        gap: 0.85rem;
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+        gap: 1rem;
       }
 
-      .app-card {
-        background: var(--surface);
-        border-radius: 0.875rem;
-        border: 1px solid var(--border);
-        padding: 0 0 1rem;
-        display: grid;
-        grid-template-rows: 3px auto auto 1fr auto;
-        align-content: start;
-        text-align: center;
-        justify-items: center;
+      .application-card {
+        --card-border: #cedddf;
+        --card-heading: #1c3d59;
+        --card-text: #153a4d;
+        --card-tint: #eff5f7;
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
         overflow: hidden;
-        transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-      }
-      .app-card .card-stripe { width: 100%; height: 3px; }
-      .app-card:hover {
-        transform: translateY(-4px);
-        box-shadow: 0 14px 28px rgba(28,61,89,0.13);
-        border-color: transparent;
+        border: 1px solid var(--card-border);
+        border-radius: 1rem;
+        background: #fff;
+        box-shadow: 0 8px 23px rgb(21 58 77 / .10);
       }
 
-      .card-icon {
-        width: 44px; height: 44px;
-        border-radius: 0.625rem;
-        display: flex; align-items: center; justify-content: center;
-        margin: 0.85rem 0 0.55rem;
-        padding: 7px;
-        background: var(--navy);
+      .application-name {
+        margin: 0;
+        display: flex;
+        align-items: center;
+        gap: .6rem;
+        padding: .74rem .9rem;
+        min-height: 4.8rem;
+        font-size: 1.03rem;
+        line-height: 1.23;
+        color: #fff;
+        background: var(--card-heading);
+        text-wrap: wrap;
       }
-      .card-icon img { display: block; width: 100%; height: 100%; object-fit: contain; }
-      .card-icon i { color: #61ce70; font-size: 1.1rem; }
-      .card-title { font-size: 0.88rem; font-weight: 700; color: var(--navy); margin: 0 0.75rem 0.4rem; line-height: 1.25; }
-      .card-desc {
-        font-size: 0.73rem; color: var(--muted);
-        margin: 0 0.85rem;
-        text-align: justify; text-align-last: left;
-        -webkit-hyphens: auto; hyphens: auto;
-        line-height: 1.5; align-self: start;
-        width: calc(100% - 1.7rem);
+      .application-name .app-mark {
+        flex: none;
+        display: block;
+        width: 3rem;
+        height: 3rem;
+        padding: .4rem;
+        object-fit: contain;
+        border: 1px solid #7291a6;
+        border-radius: .55rem;
       }
-      .card-link {
-        display: inline-flex; align-items: center; gap: 0.35rem;
-        font-size: 0.75rem; font-weight: 700; text-decoration: none;
-        padding: 0.38rem 0.9rem; border-radius: 0.5rem; margin-top: 0.85rem;
-        transition: filter 0.2s, transform 0.2s; letter-spacing: .01em;
+      .application-media { padding: .95rem .95rem 0; }
+      .application-image {
+        display: block;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        object-fit: contain;
+        border: 1px solid var(--card-border);
+        border-radius: .55rem;
+        background: #edf3f6;
       }
-      .card-link:hover { filter: brightness(1.08); transform: translateX(2px); }
+      .application-intro { padding: .8rem .9rem .95rem; flex: 1; }
+      .application-intro p { margin: 0; font-size: .88rem; line-height: 1.55; }
+      .application-intro .application-category, .application-results h4 {
+        margin: 0 0 .35rem;
+        text-transform: uppercase;
+        letter-spacing: .055em;
+        font-size: .71rem;
+        font-weight: 790;
+        color: #416069;
+      }
+      .application-results { padding: .68rem .84rem .8rem; background: var(--card-tint); border-block: 1px solid var(--card-border); }
+      .application-results dl { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .45rem; margin: 0; }
+      .application-results dl > div { background: #fff; border: 1px solid var(--card-border); border-radius: .53rem; padding: .48rem .55rem; }
+      .application-results dt { color: var(--card-text); font-weight: 780; font-size: .83rem; line-height: 1.23; }
+      .application-results dd { margin: .23rem 0 0; color: #415b64; font-size: .74rem; line-height: 1.26; }
+
+      .application-grid { grid-auto-rows: 1fr; }
+      .application-grid .application-name { min-height: 5.25rem; font-weight: 700; }
+      a.application-card { text-decoration: none; color: inherit; }
+      a.application-card:focus-visible { outline: 3px solid #a45e16; outline-offset: 2px; }
+      a.application-card:hover, a.application-card:focus-visible {
+        border-color: #68ae24;
+        box-shadow: 0 12px 32px rgb(21 58 77 / .18);
+      }
+      a.application-card:hover .application-name span,
+      a.application-card:focus-visible .application-name span {
+        text-decoration: underline;
+        text-underline-offset: .2em;
+      }
+      a.application-card .application-results { border-bottom: 0; }
 
       /* EMPTY */
       .empty-state { text-align: center; padding: 4rem 1rem 2rem; color: var(--muted); display: none; }
@@ -390,7 +422,7 @@
         from { opacity: 0; transform: translateY(10px); }
         to   { opacity: 1; transform: translateY(0); }
       }
-      .app-card { animation: fadeUp 0.28s ease both; }
+      .application-card { animation: fadeUp 0.28s ease both; }
 
       /* RESPONSIVE */
       @media (max-width: 768px) {
@@ -399,7 +431,6 @@
         .topbar-stats { display: none; }
         .mobile-tabs { display: flex; }
         .topbar-search { max-width: none; }
-        .cards-grid { grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); }
       }
       @media (min-width: 769px) { .mobile-tabs { display: none !important; } }
       @media (max-width: 1024px) { .topbar-stats { display: none; } }
@@ -474,30 +505,203 @@
     ];
 
     const APPS = [
-      // Sistemas Maiores
-      { theme:'major',    name:'SIGMA-PLI',                 iconAsset:'sigma.svg', url:'http://56.125.163.194/',                                                   desc:'Sistema integrado de gestão e monitoramento de acidentes e ocorrências na malha viária do PLI-SP.' },
-      { theme:'major',    name:'SICARD',                    iconAsset:'sicard.png', url:'https://56.125.163.194/sicard/',                                         desc:'Sistema Integrado de Cadastro, Análise e Roteamento de Demandas — triagem socioambiental, favorabilidade territorial e hierarquização multicritério (AHP).' },
-      { theme:'major',    name:'PLI Smart Router',           iconAsset:'smart-router.svg', url:'https://56.125.163.194/smart-router/',                                     desc:'Roteador inteligente com cálculo de rotas por coordenadas ou CEP usando OpenStreetMap, OSRM e ViaCEP.' },
-      { theme:'major',    name:'PLI Reporta',                iconAsset:'reporta.svg', url:'https://56.125.163.194/pli-reporta/',                                    desc:'Reporte cidadão de ocorrências viárias — buracos, alagamentos, acidentes, bloqueios, obras e sinalização — com mapa público e moderação.' },
-      { theme:'major',    name:'PLI-HazardTrack',            iconAsset:'hazardtrack.svg', url:'https://56.125.163.194/pli-hazardtrack/',                                desc:'SIGMA Resiliência Climática — monitoramento pluviométrico MERGE/INPE com níveis operacionais PPDC para a malha do DER-SP. Adaptado do SAMAEG.' },
-      { theme:'major',    name:'FAD-Stats 2.0',              iconAsset:'fad-stats.svg', url:'https://56.125.163.194/fad-stats/',                                      desc:'Plataforma de análise estatística e espacial de dados oficiais — IBGE, SECEX, MTE e ANTT. Explore produção agropecuária, comércio exterior, mercado de trabalho e logística com 21 tipos de gráfico e 6 de mapa.' },
-      // Análises Exploratórias
-      { theme:'analysis', name:'Acidentes Infosiga SP — Análise Exploratória',         iconAsset:'infosiga.svg', url:'https://56.125.163.194/sigma-apps/infosiga',                             desc:'Análise exploratória de acidentes com dados do sistema Infosiga, com filtros por período, tipo e localização.' },
-      { theme:'analysis', name:'Acidentes DER/SP — Análise Exploratória',              iconAsset:'acidentes-der.svg', url:'https://56.125.163.194/sigma-apps/acidentes-der',                        desc:'Análise exploratória de acidentes com dados do DER-SP, com visualizações interativas por rodovia e período.' },
-      { theme:'analysis', name:'Densidade Malha SP',         iconAsset:'densidade.svg', url:'https://56.125.163.194/sigma-apps/densidade-malha',                     desc:'Análise de densidade da malha viária estadual paulista com visualizações por trecho e região.' },
-      // Ferramentas Analíticas e de Produção
-      { theme:'tools',    name:'PLI Aplications Midea', icon:'fas fa-photo-video', url:'https://56.125.163.194/midia/', desc:'Apresentações, tutoriais em vídeo, guias técnicos e peças de divulgação das aplicações do PLI/SP-2050, com arquivos para consulta e download.' },
-      { theme:'tools',    name:'Calculadora de Aderência de Indicadores 2.0',  iconAsset:'aderencia.svg', url:'https://56.125.163.194/sigma-apps/calculadora-aderencia',               desc:'Calculadora de aderência de indicadores para avaliação de conformidade de metas e resultados.' },
-      { theme:'tools',    name:'AHP Tool Calculator',        iconAsset:'ahp.svg', url:'https://56.125.163.194/sigma-apps/ahp',                                 desc:'Ferramenta de análise hierárquica de processos (AHP) para priorização e ponderação de critérios.' },
-      { theme:'tools',    name:'Quociente Vocacional — PLI/SP', iconAsset:'quociente.svg', url:'https://56.125.163.194/shiny/qv/',                                      desc:'Ferramenta de análise do quociente locacional para identificar especialização e vocação econômica dos territórios a partir de bases como a RAIS.' },
-      { theme:'tools',    name:'Formulário de Entrevista com Embarcadores',    iconAsset:'embarcadores.svg', url:'https://56.125.163.194/sigma-apps/formulario-embarcadores',              desc:'Formulário de entrevista com embarcadores para levantamento de dados logísticos e de transporte.' },
+      {
+        theme: "major",
+        name: "SIGMA-PLI",
+        url: "http://56.125.163.194/",
+        iconAsset: "sigma.svg",
+        image: "sigma.jpg",
+        imageAlt: "Mapa de infraestrutura de transportes no WebGIS do SIGMA-PLI",
+        category: "Governança de dados",
+        desc: "Permite consultar mapas, arquivos e metadados do Plano e explorar as relações entre documentos e instituições.",
+        resources: [
+          ["Acervo técnico", "Catálogo, arquivos e metadados"],
+          ["Contexto espacial", "Mapas e relações entre dados"],
+        ],
+      },
+      {
+        theme: "major",
+        name: "SICARD",
+        url: "https://56.125.163.194/sicard/",
+        iconAsset: "sicard.png",
+        image: "sicard.jpg",
+        imageAlt: "Portal público do SICARD",
+        category: "Apoio à decisão",
+        desc: "O Sistema Inteligente de Cadastro e Ranking de Demandas permite registrar propostas e compará-las com base em evidências, critérios e pesos.",
+        resources: [
+          ["MOCAD", "Cadastro e análise de demandas"],
+          ["MAD", "Apoio à decisão e hierarquização"],
+        ],
+      },
+      {
+        theme: "major",
+        name: "PLI Smart Router",
+        url: "https://56.125.163.194/smart-router/",
+        iconAsset: "smart-router.svg",
+        image: "smart-router.jpg",
+        imageAlt: "Mapa com o diagnóstico de sobreposição da rota",
+        category: "Planejamento de percursos",
+        desc: "Permite comparar a rota convencional com alternativas que consideram as camadas ativas e avaliar seus efeitos sobre distância, tempo e exposição.",
+        resources: [
+          ["Rota convencional", "Percurso e diagnóstico de exposição"],
+          ["Rota Smart", "Alternativas e custo do desvio"],
+        ],
+      },
+      {
+        theme: "major",
+        name: "PLI Reporta",
+        url: "https://56.125.163.194/pli-reporta/",
+        iconAsset: "reporta.svg",
+        image: "reporta.jpg",
+        imageAlt: "Mapa público de ocorrências e reportes",
+        category: "Ocorrências de campo",
+        desc: "Possibilita registrar ocorrências viárias com localização e evidências e consultar reportes que podem ajudar a identificar interferências no tráfego.",
+        resources: [
+          ["Registro", "Categoria, localização e evidências"],
+          ["Consulta pública", "Mapa de ocorrências qualificadas"],
+        ],
+      },
+      {
+        theme: "major",
+        name: "PLI-HazardTrack",
+        url: "https://56.125.163.194/pli-hazardtrack/",
+        iconAsset: "hazardtrack.svg",
+        image: "hazardtrack.jpg",
+        imageAlt: "Mapa de monitoramento no Litoral Norte",
+        category: "Resiliência da infraestrutura",
+        desc: "Permite acompanhar a exposição da malha a movimentos de massa, inundações e risco de fogo, com consulta por trecho e horizonte de monitoramento.",
+        resources: [
+          ["Monitoramento", "Movimentos de massa e inundações"],
+          ["Risco de fogo", "Consulta por trecho da malha"],
+        ],
+      },
+      {
+        theme: "major",
+        name: "FAD-Stats 2.0",
+        url: "https://56.125.163.194/fad-stats/",
+        iconAsset: "fad-stats.svg",
+        image: "fad-stats.jpg",
+        imageAlt: "Mapa de produção agrícola por município",
+        category: "Inteligência territorial",
+        desc: "Permite comparar a distribuição da produção, do comércio exterior, do emprego formal e do transporte ferroviário por território e período.",
+        resources: [
+          ["Séries", "Evolução e comparação temporal"],
+          ["Mapas", "Distribuição de atividades no território"],
+        ],
+      },
+      {
+        theme: "analysis",
+        name: "Acidentes Infosiga SP — Análise Exploratória",
+        url: "https://56.125.163.194/sigma-apps/infosiga",
+        iconAsset: "infosiga.svg",
+        image: "infosiga.jpg",
+        imageAlt: "Painel geográfico de sinistros da base Infosiga",
+        category: "Segurança viária",
+        desc: "Permite investigar padrões espaciais e temporais dos sinistros do Infosiga, com recortes por rodovia, vítimas e veículos envolvidos.",
+        resources: [
+          ["Fonte", "Infosiga, Detran-SP"],
+          ["Análise", "Distribuição de sinistros e vítimas"],
+        ],
+      },
+      {
+        theme: "analysis",
+        name: "Acidentes DER/SP — Análise Exploratória",
+        url: "https://56.125.163.194/sigma-apps/acidentes-der",
+        iconAsset: "acidentes-der.svg",
+        image: "acidentes-der.jpg",
+        imageAlt: "Painel de sinistros nas rodovias estaduais",
+        category: "Segurança viária",
+        desc: "Possibilita comparar rodovias, períodos, tipos de sinistro e gravidade com base nos registros do DER-SP para a rede estadual.",
+        resources: [
+          ["Fonte", "Registros rodoviários do DER-SP"],
+          ["Análise", "Padrões na malha estadual"],
+        ],
+      },
+      {
+        theme: "analysis",
+        name: "Densidade Malha SP",
+        url: "https://56.125.163.194/sigma-apps/densidade-malha",
+        iconAsset: "densidade.svg",
+        image: "densidade.jpg",
+        imageAlt: "Mapa de densidade rodoviária por município",
+        category: "Infraestrutura rodoviária",
+        desc: "Permite comparar a extensão da malha rodoviária entre municípios e regiões em função da área ou da população.",
+        resources: [
+          ["Por área", "Extensão em relação ao território"],
+          ["Por população", "Extensão em relação aos habitantes"],
+        ],
+      },
+      {
+        theme: "tools",
+        name: "Mídia PLI-SP 2050",
+        url: "https://56.125.163.194/midia/",
+        iconAsset: "midia.svg",
+        image: "midia.jpg",
+        imageAlt: "Página inicial do acervo de mídia do PLI-SP 2050",
+        category: "Acervo e divulgação",
+        desc: "Permite consultar apresentações, vídeos e guias sobre as aplicações de apoio ao Plano de Logística e Investimentos.",
+        resources: [
+          ["Apresentações e guias", "Materiais técnicos por aplicação"],
+          ["Vídeos e tutoriais", "Demonstrações e orientações de uso"],
+        ],
+      },
+      {
+        theme: "tools",
+        name: "Calculadora de Aderência de Indicadores 2.0",
+        url: "https://56.125.163.194/sigma-apps/calculadora-aderencia",
+        iconAsset: "aderencia.svg",
+        image: "aderencia.jpg",
+        imageAlt: "Resultado da avaliação metodológica de um indicador",
+        category: "Qualidade dos indicadores",
+        desc: "Auxilia na avaliação de quanto um indicador representa o fenômeno estudado e permite documentar notas, critérios, pesos e justificativas.",
+        resources: [
+          ["Avaliação", "Classificação de aderência documentada"],
+          ["Sensibilidade", "Efeito das escolhas sobre o resultado"],
+        ],
+      },
+      {
+        theme: "tools",
+        name: "AHP Tool Calculator",
+        url: "https://56.125.163.194/sigma-apps/ahp",
+        iconAsset: "ahp.svg",
+        image: "ahp.jpg",
+        imageAlt: "Formulário de comparações pareadas na calculadora AHP",
+        category: "Análise multicritério",
+        desc: "Permite comparar critérios aos pares, estimar sua importância relativa e verificar a consistência dos julgamentos pelo Processo de Análise Hierárquica.",
+        resources: [
+          ["Pesos", "Importância relativa dos critérios"],
+          ["Consistência", "Verificação dos julgamentos"],
+        ],
+      },
+      {
+        theme: "tools",
+        name: "Quociente Vocacional — PLI/SP",
+        url: "https://56.125.163.194/shiny/qv/",
+        iconAsset: "quociente.svg",
+        image: "quociente.jpg",
+        imageAlt: "Resultados de especialização relativa por atividade econômica",
+        category: "Especialização econômica",
+        desc: "Permite comparar a concentração de uma atividade econômica em um município com a de um território de referência e interpretar sua especialização.",
+        resources: [
+          ["Comparação", "Especialização relativa por atividade"],
+          ["Referência", "Recorte estadual ou nacional"],
+        ],
+      },
+      {
+        theme: "tools",
+        name: "Formulário de Entrevista com Embarcadores",
+        url: "https://56.125.163.194/sigma-apps/formulario-embarcadores",
+        iconAsset: "embarcadores.svg",
+        image: "embarcadores.jpg",
+        imageAlt: "Tela de preenchimento da origem e do destino de uma viagem",
+        category: "Pesquisa de transporte de cargas",
+        desc: "Possibilita coletar informações sobre produtos, percursos, modos de transporte e fatores de escolha para compreender os fluxos dos embarcadores.",
+        resources: [
+          ["Fluxos de carga", "Produtos, origens, destinos e modos"],
+          ["Escolha modal", "Fatores que orientam as decisões"],
+        ],
+      },
     ];
-
-    const LINK_STYLE = {
-      major:    { bg:'#e8f4fc', color:'#116593' },
-      analysis: { bg:'#fef3c7', color:'#d97706' },
-      tools:    { bg:'#ecfdf5', color:'#2a9450' },
-    };
 
     let activeTheme = 'all';
     let searchQuery  = '';
@@ -586,16 +790,34 @@
         head.innerHTML = `<div class="section-dot" style="background:${theme.dot}"></div><h2>${theme.name}</h2><span class="section-count">${apps.length}</span><div class="section-rule" style="background:${theme.gradient}"></div>`;
         section.appendChild(head);
         const grid = document.createElement('div');
-        grid.className = 'cards-grid';
+        grid.className = 'cards-grid application-grid';
         apps.forEach((app, i) => {
-          const ls = LINK_STYLE[app.theme];
-          const card = document.createElement('div');
-          card.className = 'app-card';
+          const card = document.createElement('a');
+          card.className = 'application-card';
+          card.href = app.url;
+          card.target = '_blank';
+          card.rel = 'noopener';
+          card.setAttribute('aria-label', `Abrir ${app.name}`);
           card.style.animationDelay = `${i * 35}ms`;
-          const icon = app.iconAsset
-            ? `<img src="/pli-hub/icons/aplicacoes/${app.iconAsset}" alt="" width="30" height="30" decoding="async">`
-            : `<i class="${app.icon}"></i>`;
-          card.innerHTML = `<div class="card-stripe" style="background:${theme.gradient}"></div><div class="card-icon" aria-hidden="true">${icon}</div><div class="card-title">${app.name}</div><p class="card-desc">${app.desc}</p><a href="${app.url}" target="_blank" rel="noopener" class="card-link" style="background:${ls.bg};color:${ls.color}">Acessar <i class="fas fa-arrow-right" style="font-size:.62rem"></i></a>`;
+          const resources = app.resources.map(([title, description]) =>
+            `<div><dt>${title}</dt><dd>${description}</dd></div>`
+          ).join('');
+          card.innerHTML = `
+            <h3 class="application-name">
+              <img class="app-mark" src="/pli-hub/icons/aplicacoes/${app.iconAsset}" alt="" width="40" height="40" decoding="async">
+              <span>${app.name}</span>
+            </h3>
+            <div class="application-media">
+              <img class="application-image" src="/pli-hub/imagens/aplicacoes/${app.image}" alt="${app.imageAlt}" width="720" height="405" loading="lazy" decoding="async">
+            </div>
+            <div class="application-intro">
+              <p class="application-category">${app.category}</p>
+              <p>${app.desc}</p>
+            </div>
+            <div class="application-results">
+              <h4>Recursos para a análise</h4>
+              <dl>${resources}</dl>
+            </div>`;
           grid.appendChild(card);
         });
         section.appendChild(grid);
@@ -631,7 +853,7 @@
     render();
 
     if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => { navigator.serviceWorker.register('/pli-hub/sw.js?v=20261210c', { scope: '/pli-hub/' }).catch(() => {}); });
+      window.addEventListener('load', () => { navigator.serviceWorker.register('/pli-hub/sw.js?v=20261210d', { scope: '/pli-hub/' }).catch(() => {}); });
     }
     </script>
   </body>

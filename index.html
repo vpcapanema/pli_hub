@@ -8,9 +8,9 @@
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="PLI Hub" />
-    <link rel="manifest" href="/pli-hub/manifest.webmanifest" />
-    <link rel="icon" href="/pli-hub/icons/icon-192.png" type="image/png" />
-    <link rel="apple-touch-icon" href="/pli-hub/icons/icon-192.png" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icons/icon-192.png" type="image/png" />
+    <link rel="apple-touch-icon" href="./icons/icon-192.png" />
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
     <style>
@@ -804,11 +804,11 @@
           ).join('');
           card.innerHTML = `
             <h3 class="application-name">
-              <img class="app-mark" src="/pli-hub/icons/aplicacoes/${app.iconAsset}" alt="" width="40" height="40" decoding="async">
+              <img class="app-mark" src="./icons/aplicacoes/${app.iconAsset}" alt="" width="40" height="40" decoding="async">
               <span>${app.name}</span>
             </h3>
             <div class="application-media">
-              <img class="application-image" src="/pli-hub/imagens/aplicacoes/${app.image}" alt="${app.imageAlt}" width="720" height="405" loading="lazy" decoding="async">
+              <img class="application-image" src="./imagens/aplicacoes/${app.image}" alt="${app.imageAlt}" width="720" height="405" loading="lazy" decoding="async">
             </div>
             <div class="application-intro">
               <p class="application-category">${app.category}</p>
@@ -853,7 +853,7 @@
     render();
 
     if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => { navigator.serviceWorker.register('/pli-hub/sw.js?v=20261210d', { scope: '/pli-hub/' }).catch(() => {}); });
+      window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js?v=20261210e', { scope: './' }).catch(() => {}); });
     }
     </script>
   </body>

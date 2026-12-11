@@ -2,8 +2,8 @@
   "name": "PLI Hub — Central de Aplicações",
   "short_name": "PLI Hub",
   "description": "Central das aplicações de apoio ao PLI-SP 2050 — Plano de Logística e Investimentos do Estado de São Paulo.",
-  "start_url": "/pli-hub/",
-  "scope": "/pli-hub/",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "orientation": "any",
   "background_color": "#eef1f5",
@@ -11,19 +11,19 @@
   "lang": "pt-BR",
   "icons": [
     {
-      "src": "/pli-hub/icons/icon-192.png",
+      "src": "./icons/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/pli-hub/icons/icon-512.png",
+      "src": "./icons/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/pli-hub/icons/icon-512.png",
+      "src": "./icons/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"

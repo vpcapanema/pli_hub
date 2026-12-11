@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf8'?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" stroke="#61ce70" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" color="#61ce70">
+  <path d="M5 6v36h38" fill="none" stroke="#61ce70" />
+  <path d="M12 28h9v14h-9z" fill="#fff" stroke="none" />
+  <path d="M27 14h9v28h-9z" fill="#61ce70" stroke="none" />
+  <path d="M8 21h35" stroke-dasharray="3.5 4" stroke-width="2.3" fill="none" stroke="#fff" />
+</svg>

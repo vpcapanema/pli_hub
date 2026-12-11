@@ -50,9 +50,11 @@ publish() {
     [[ $mode == all || $mode == "$slug" ]] || return 0
     git clone --quiet --depth 1 --single-branch --branch "$branch" \
         "https://github.com/vpcapanema/$repository.git" "$tmp/$slug-source"
-    local sha release files
+    local sha spec release files
     sha=$(git -C "$tmp/$slug-source" rev-parse HEAD)
-    release="$root/.releases/$slug-$sha"
+    # O release depende do commit e da lista publicada: mudar a lista gera um release novo
+    spec=$(printf '%s\n' "$source" "$entry" "$@" | sha1sum | cut -c1-8)
+    release="$root/.releases/$slug-$sha-$spec"
     files="$tmp/$slug-files"
     if [[ ! -d $release ]]; then
         mkdir -m 0755 "$files"

@@ -315,8 +315,8 @@
       /* CARDS */
       .cards-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
-        gap: 1rem;
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+        gap: .82rem;
       }
 
       .application-card {
@@ -329,19 +329,18 @@
         min-width: 0;
         overflow: hidden;
         border: 1px solid var(--card-border);
-        border-radius: 1rem;
+        border-radius: .85rem;
         background: #fff;
-        box-shadow: 0 8px 23px rgb(21 58 77 / .10);
+        box-shadow: 0 7px 19px rgb(21 58 77 / .10);
       }
 
       .application-name {
         margin: 0;
         display: flex;
         align-items: center;
-        gap: .6rem;
-        padding: .74rem .9rem;
-        min-height: 4.8rem;
-        font-size: 1.03rem;
+        gap: .5rem;
+        padding: .6rem .75rem;
+        font-size: .97rem;
         line-height: 1.23;
         color: #fff;
         background: var(--card-heading);
@@ -350,14 +349,14 @@
       .application-name .app-mark {
         flex: none;
         display: block;
-        width: 3rem;
-        height: 3rem;
-        padding: .4rem;
+        width: 2.5rem;
+        height: 2.5rem;
+        padding: .33rem;
         object-fit: contain;
         border: 1px solid #7291a6;
         border-radius: .55rem;
       }
-      .application-media { padding: .95rem .95rem 0; }
+      .application-media { padding: .75rem .8rem 0; }
       .application-image {
         display: block;
         width: 100%;
@@ -367,24 +366,24 @@
         border-radius: .55rem;
         background: #edf3f6;
       }
-      .application-intro { padding: .8rem .9rem .95rem; flex: 1; }
-      .application-intro p { margin: 0; font-size: .88rem; line-height: 1.55; }
+      .application-intro { padding: .65rem .75rem .75rem; flex: 1; }
+      .application-intro p { margin: 0; font-size: .84rem; line-height: 1.5; }
       .application-intro .application-category, .application-results h4 {
-        margin: 0 0 .35rem;
+        margin: 0 0 .3rem;
         text-transform: uppercase;
         letter-spacing: .055em;
-        font-size: .71rem;
+        font-size: .68rem;
         font-weight: 790;
         color: #416069;
       }
-      .application-results { padding: .68rem .84rem .8rem; background: var(--card-tint); border-block: 1px solid var(--card-border); }
-      .application-results dl { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .45rem; margin: 0; }
-      .application-results dl > div { background: #fff; border: 1px solid var(--card-border); border-radius: .53rem; padding: .48rem .55rem; }
-      .application-results dt { color: var(--card-text); font-weight: 780; font-size: .83rem; line-height: 1.23; }
-      .application-results dd { margin: .23rem 0 0; color: #415b64; font-size: .74rem; line-height: 1.26; }
+      .application-results { padding: .55rem .7rem .65rem; background: var(--card-tint); border-block: 1px solid var(--card-border); }
+      .application-results dl { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .38rem; margin: 0; }
+      .application-results dl > div { background: #fff; border: 1px solid var(--card-border); border-radius: .53rem; padding: .39rem .46rem; }
+      .application-results dt { color: var(--card-text); font-weight: 780; font-size: .8rem; line-height: 1.23; }
+      .application-results dd { margin: .18rem 0 0; color: #415b64; font-size: .72rem; line-height: 1.26; }
 
       .application-grid { grid-auto-rows: 1fr; }
-      .application-grid .application-name { min-height: 5.25rem; font-weight: 700; }
+      .application-grid .application-name { min-height: 4.45rem; font-weight: 700; }
       a.application-card { text-decoration: none; color: inherit; }
       a.application-card:focus-visible { outline: 3px solid #a45e16; outline-offset: 2px; }
       a.application-card:hover, a.application-card:focus-visible {
@@ -397,6 +396,10 @@
         text-underline-offset: .2em;
       }
       a.application-card .application-results { border-bottom: 0; }
+
+      @media (max-width: 580px) {
+        .application-image { width: 90%; margin-inline: auto; }
+      }
 
       /* EMPTY */
       .empty-state { text-align: center; padding: 4rem 1rem 2rem; color: var(--muted); display: none; }
@@ -853,7 +856,7 @@
     render();
 
     if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js?v=20261210e', { scope: './' }).catch(() => {}); });
+      window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js?v=20261210f', { scope: './' }).catch(() => {}); });
     }
     </script>
   </body>

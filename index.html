@@ -13,6 +13,7 @@
     <link rel="apple-touch-icon" href="./icons/icon-192.png" />
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" href="./fonts/card-titles.css" />
     <style>
       @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap");
 
@@ -347,13 +348,17 @@
         background: var(--card-heading);
         text-wrap: wrap;
       }
+      .application-name span { font-synthesis: none; }
       .application-name .app-mark {
         flex: none;
         display: block;
         width: 2.25rem;
         height: 2.25rem;
-        padding: .28rem;
         object-fit: contain;
+        border-radius: .55rem;
+      }
+      .application-name .app-mark[src$=".svg"] {
+        padding: .28rem;
         border: 1px solid #7291a6;
         border-radius: .55rem;
       }
@@ -409,7 +414,8 @@
           font-size: .89rem;
           overflow-wrap: anywhere;
         }
-        .application-name .app-mark { width: 2rem; height: 2rem; padding: .25rem; }
+        .application-name .app-mark { width: 2rem; height: 2rem; }
+        .application-name .app-mark[src$=".svg"] { padding: .25rem; }
         .application-results dl { grid-template-columns: minmax(0, 1fr); gap: .28rem; }
         .application-results dl > div { padding: .29rem .38rem; }
       }
@@ -529,7 +535,8 @@
         theme: "major",
         name: "SIGMA-PLI",
         url: "http://56.125.163.194/",
-        iconAsset: "sigma.svg",
+        iconAsset: "sigma-escuro.png",
+        titleStyle: { fontFamily: "Montserrat, sans-serif", fontWeight: 800 },
         image: "sigma.jpg",
         imageAlt: "Mapa de infraestrutura de transportes no WebGIS do SIGMA-PLI",
         category: "Governança de dados",
@@ -543,7 +550,8 @@
         theme: "major",
         name: "SICARD",
         url: "https://56.125.163.194/sicard/",
-        iconAsset: "sicard.png",
+        iconAsset: "sicard-escuro.png",
+        titleStyle: { fontFamily: "Rawline, sans-serif", fontWeight: 900 },
         image: "sicard.jpg",
         imageAlt: "Portal público do SICARD",
         category: "Apoio à decisão",
@@ -557,7 +565,8 @@
         theme: "major",
         name: "PLI Smart Router",
         url: "https://56.125.163.194/smart-router/",
-        iconAsset: "smart-router.svg",
+        iconAsset: "router-escuro.png",
+        titleStyle: { fontFamily: "Montserrat, sans-serif", fontWeight: 600, fontStyle: "italic" },
         image: "smart-router.jpg",
         imageAlt: "Mapa com o diagnóstico de sobreposição da rota",
         category: "Planejamento de percursos",
@@ -571,7 +580,8 @@
         theme: "major",
         name: "PLI Reporta",
         url: "https://56.125.163.194/pli-reporta/",
-        iconAsset: "reporta.svg",
+        iconAsset: "reporta-escuro.png",
+        titleStyle: { fontFamily: "Rawline, sans-serif", fontWeight: 700 },
         image: "reporta.jpg",
         imageAlt: "Mapa público de ocorrências e reportes",
         category: "Ocorrências de campo",
@@ -585,7 +595,8 @@
         theme: "major",
         name: "PLI-HazardTrack",
         url: "https://56.125.163.194/pli-hazardtrack/",
-        iconAsset: "hazardtrack.svg",
+        iconAsset: "hazard-escuro.png",
+        titleStyle: { fontFamily: "Montserrat, sans-serif", fontWeight: 800, fontStyle: "italic" },
         image: "hazardtrack.jpg",
         imageAlt: "Mapa de monitoramento no Litoral Norte",
         category: "Resiliência da infraestrutura",
@@ -599,7 +610,8 @@
         theme: "major",
         name: "FAD-Stats 2.0",
         url: "https://56.125.163.194/fad-stats/",
-        iconAsset: "fad-stats.svg",
+        iconAsset: "fad-escuro.png",
+        titleStyle: { fontFamily: "Rawline, sans-serif", fontWeight: 500 },
         image: "fad-stats.jpg",
         imageAlt: "Mapa de produção agrícola por município",
         category: "Inteligência territorial",
@@ -613,7 +625,8 @@
         theme: "analysis",
         name: "Acidentes Infosiga SP — Análise Exploratória",
         url: "https://56.125.163.194/sigma-apps/infosiga",
-        iconAsset: "infosiga.svg",
+        iconAsset: "infosiga-escuro.png",
+        titleStyle: { fontFamily: "Rawline, sans-serif", fontWeight: 800 },
         image: "infosiga.jpg",
         imageAlt: "Painel geográfico de sinistros da base Infosiga",
         category: "Segurança viária",
@@ -627,7 +640,8 @@
         theme: "analysis",
         name: "Acidentes DER/SP — Análise Exploratória",
         url: "https://56.125.163.194/sigma-apps/acidentes-der",
-        iconAsset: "acidentes-der.svg",
+        iconAsset: "der-escuro.png",
+        titleStyle: { fontFamily: "Montserrat, sans-serif", fontWeight: 700 },
         image: "acidentes-der.jpg",
         imageAlt: "Painel de sinistros nas rodovias estaduais",
         category: "Segurança viária",
@@ -641,7 +655,8 @@
         theme: "analysis",
         name: "Densidade Malha SP",
         url: "https://56.125.163.194/sigma-apps/densidade-malha",
-        iconAsset: "densidade.svg",
+        iconAsset: "densidade-escuro.png",
+        titleStyle: { fontFamily: "Rawline, sans-serif", fontWeight: 600 },
         image: "densidade.jpg",
         imageAlt: "Mapa de densidade rodoviária por município",
         category: "Infraestrutura rodoviária",
@@ -669,7 +684,8 @@
         theme: "tools",
         name: "Calculadora de Aderência de Indicadores 2.0",
         url: "https://56.125.163.194/sigma-apps/calculadora-aderencia",
-        iconAsset: "aderencia.svg",
+        iconAsset: "aderencia-escuro.png",
+        titleStyle: { fontFamily: "Montserrat, sans-serif", fontWeight: 500 },
         image: "aderencia.jpg",
         imageAlt: "Resultado da avaliação metodológica de um indicador",
         category: "Qualidade dos indicadores",
@@ -683,7 +699,8 @@
         theme: "tools",
         name: "AHP Tool Calculator",
         url: "https://56.125.163.194/sigma-apps/ahp",
-        iconAsset: "ahp.svg",
+        iconAsset: "ahp-escuro.png",
+        titleStyle: { fontFamily: "Montserrat, sans-serif", fontWeight: 700, fontStyle: "italic" },
         image: "ahp.jpg",
         imageAlt: "Formulário de comparações pareadas na calculadora AHP",
         category: "Análise multicritério",
@@ -697,7 +714,8 @@
         theme: "tools",
         name: "Quociente Vocacional — PLI/SP",
         url: "https://56.125.163.194/shiny/qv/",
-        iconAsset: "quociente.svg",
+        iconAsset: "qv-escuro.png",
+        titleStyle: { fontFamily: "Rawline, sans-serif", fontWeight: 400 },
         image: "quociente.jpg",
         imageAlt: "Resultados de especialização relativa por atividade econômica",
         category: "Especialização econômica",
@@ -711,7 +729,8 @@
         theme: "tools",
         name: "Formulário de Entrevista com Embarcadores",
         url: "https://56.125.163.194/sigma-apps/formulario-embarcadores",
-        iconAsset: "embarcadores.svg",
+        iconAsset: "embarcadores-escuro.png",
+        titleStyle: { fontFamily: "Montserrat, sans-serif", fontWeight: 600 },
         image: "embarcadores.jpg",
         imageAlt: "Tela de preenchimento da origem e do destino de uma viagem",
         category: "Pesquisa de transporte de cargas",
@@ -836,6 +855,7 @@
               <h4>Recursos para a análise</h4>
               <dl>${resources}</dl>
             </div>`;
+          Object.assign(card.querySelector('.application-name span').style, app.titleStyle);
           grid.appendChild(card);
         });
         section.appendChild(grid);
@@ -871,7 +891,7 @@
     render();
 
     if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js?v=20261210g', { scope: './' }).catch(() => {}); });
+      window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js?v=20261211', { scope: './' }).catch(() => {}); });
     }
     </script>
   </body>

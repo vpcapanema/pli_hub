@@ -382,6 +382,7 @@
       }
       .application-subtitle-text {
         display: inline-block;
+        font-size: var(--subtitle-font-size, 1em);
         letter-spacing: .065em;
       }
       .application-subtitle::before {
@@ -570,7 +571,7 @@
         url: "http://56.125.163.194/",
         iconAsset: "sigma-fundo-escuro.png",
         titleAccent: "PLI",
-        subtitle: "Sistema Integrado de Gestão, Monitoramento e Apoio Técnico ao PLI/SP",
+        subtitle: "Sistema Integrado de Gestão, Monitoramento\ne Apoio Técnico ao PLI/SP",
         titleStyle: { fontFamily: "Montserrat, sans-serif", fontWeight: 800 },
         image: "sigma.jpg",
         imageAlt: "Mapa de infraestrutura de transportes no WebGIS do SIGMA-PLI",
@@ -586,7 +587,7 @@
         name: "SICARD",
         url: "https://56.125.163.194/sicard/",
         iconAsset: "sicard-fundo-escuro.png",
-        subtitle: "Sistema Inteligente de Cadastro e Ranking de Demandas",
+        subtitle: "Sistema Inteligente de Cadastro\ne Ranking de Demandas",
         titleStyle: { fontFamily: "Rawline, sans-serif", fontWeight: 900 },
         image: "sicard.jpg",
         imageAlt: "Portal público do SICARD",
@@ -865,12 +866,12 @@
     }
 
     function fitSubtitle(subtitle) {
-      const text = subtitle.firstElementChild;
-      text.style.fontSize = '';
+      subtitle.style.removeProperty('--subtitle-font-size');
       const availableWidth = subtitle.getBoundingClientRect().width - 1;
-      const naturalWidth = text.getBoundingClientRect().width;
-      if (availableWidth > 0 && naturalWidth > availableWidth) {
-        text.style.fontSize = `${availableWidth / naturalWidth}em`;
+      const lines = subtitle.querySelectorAll('.application-subtitle-text');
+      const widestLine = Math.max(...Array.from(lines, line => line.getBoundingClientRect().width));
+      if (availableWidth > 0 && widestLine > availableWidth) {
+        subtitle.style.setProperty('--subtitle-font-size', `${availableWidth / widestLine}em`);
       }
     }
 
@@ -918,6 +919,10 @@
           const title = app.titleAccent
             ? app.name.replace(app.titleAccent, `<span class="application-title-accent">${app.titleAccent}</span>`)
             : app.name;
+          const subtitleLines = app.subtitle.split('\n');
+          const subtitleMarkup = subtitleLines
+            .map(line => `<span class="application-subtitle-text">${line}</span>`)
+            .join('<br>');
           card.innerHTML = `
             <div class="application-heading">
               <div class="app-mark">
@@ -925,7 +930,7 @@
               </div>
               <div class="application-label">
                 <h3 class="application-name">${title}</h3>
-                <p class="application-subtitle" id="${subtitleId}" title="${app.subtitle}"><span class="application-subtitle-text">${app.subtitle}</span></p>
+                <p class="application-subtitle" id="${subtitleId}" title="${subtitleLines.join(' ')}">${subtitleMarkup}</p>
               </div>
             </div>
             <div class="application-media">
@@ -977,7 +982,7 @@
     document.fonts.ready.then(() => document.querySelectorAll('.application-subtitle').forEach(fitSubtitle));
 
     if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js?v=20261211e', { scope: './' }).catch(() => {}); });
+      window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js?v=20261211f', { scope: './' }).catch(() => {}); });
     }
     </script>
   </body>

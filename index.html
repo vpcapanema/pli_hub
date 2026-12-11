@@ -377,13 +377,12 @@
         margin: 0;
         color: #bcd3da;
         font: 500 .65rem/1.32 Montserrat, sans-serif;
-        letter-spacing: .065em;
         text-transform: uppercase;
         white-space: nowrap;
-        overflow-x: auto;
-        text-overflow: ellipsis;
-        scrollbar-width: thin;
-        scrollbar-color: #7291a6 transparent;
+      }
+      .application-subtitle-text {
+        display: inline-block;
+        letter-spacing: .065em;
       }
       .application-subtitle::before {
         content: "";
@@ -865,7 +864,22 @@
       }).join('');
     }
 
+    function fitSubtitle(subtitle) {
+      const text = subtitle.firstElementChild;
+      text.style.fontSize = '';
+      const availableWidth = subtitle.getBoundingClientRect().width - 1;
+      const naturalWidth = text.getBoundingClientRect().width;
+      if (availableWidth > 0 && naturalWidth > availableWidth) {
+        text.style.fontSize = `${availableWidth / naturalWidth}em`;
+      }
+    }
+
+    const subtitleObserver = new ResizeObserver(entries => {
+      for (const {target} of entries) fitSubtitle(target);
+    });
+
     function render() {
+      subtitleObserver.disconnect();
       const area  = document.getElementById('contentArea');
       const empty = document.getElementById('emptyState');
       Array.from(area.querySelectorAll('.section-block')).forEach(e => e.remove());
@@ -911,7 +925,7 @@
               </div>
               <div class="application-label">
                 <h3 class="application-name">${title}</h3>
-                <p class="application-subtitle" id="${subtitleId}" title="${app.subtitle}">${app.subtitle}</p>
+                <p class="application-subtitle" id="${subtitleId}" title="${app.subtitle}"><span class="application-subtitle-text">${app.subtitle}</span></p>
               </div>
             </div>
             <div class="application-media">
@@ -927,6 +941,7 @@
             </div>`;
           Object.assign(card.querySelector('.application-name').style, app.titleStyle);
           grid.appendChild(card);
+          subtitleObserver.observe(card.querySelector('.application-subtitle'));
         });
         section.appendChild(grid);
         area.insertBefore(section, empty);
@@ -959,9 +974,10 @@
     buildMobileTabs();
     buildTopbarStats();
     render();
+    document.fonts.ready.then(() => document.querySelectorAll('.application-subtitle').forEach(fitSubtitle));
 
     if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js?v=20261211d', { scope: './' }).catch(() => {}); });
+      window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js?v=20261211e', { scope: './' }).catch(() => {}); });
     }
     </script>
   </body>

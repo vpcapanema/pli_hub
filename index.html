@@ -372,6 +372,14 @@
         overflow-wrap: anywhere;
         font-synthesis: none;
       }
+      .application-name:has(.application-title-text) { line-height: 0; }
+      .application-title-text {
+        display: inline-block;
+        font-size: var(--fitted-font-size, 1em);
+        line-height: 1.1;
+        letter-spacing: -.01em;
+        white-space: nowrap;
+      }
       .application-title-accent { color: #61ce70; }
       .application-subtitle {
         margin: 0;
@@ -382,7 +390,7 @@
       }
       .application-subtitle-text {
         display: inline-block;
-        font-size: var(--subtitle-font-size, 1em);
+        font-size: var(--fitted-font-size, 1em);
         letter-spacing: .065em;
       }
       .application-subtitle:has(br) { line-height: 0; }
@@ -451,6 +459,11 @@
           }
         }
         .application-heading { min-height: 6rem; align-content: start; gap: .4rem; }
+        .section-block[data-theme="analysis"] .application-heading {
+          grid-template-columns: fit-content(min(38%, 2.5rem)) minmax(0, 1fr);
+          min-height: max(4.65rem, calc(var(--heading-text-height, 0px) + 1.1rem));
+          align-content: center;
+        }
         .application-name { font-size: .89rem; }
         .application-results dl { grid-template-columns: minmax(0, 1fr); gap: .28rem; }
         .application-results dl > div { padding: .29rem .38rem; }
@@ -673,6 +686,7 @@
         name: "Acidentes Infosiga SP — Análise Exploratória",
         url: "https://56.125.163.194/sigma-apps/infosiga",
         iconAsset: "infosiga-fundo-escuro.png",
+        compactTitle: true,
         titleAccent: "SP",
         subtitle: "Sinistros de trânsito no estado",
         titleStyle: { fontFamily: "Rawline, sans-serif", fontWeight: 800 },
@@ -690,6 +704,7 @@
         name: "Acidentes DER/SP — Análise Exploratória",
         url: "https://56.125.163.194/sigma-apps/acidentes-der",
         iconAsset: "der-fundo-escuro.png",
+        compactTitle: true,
         titleAccent: "SP",
         subtitle: "Rede rodoviária estadual",
         titleStyle: { fontFamily: "Montserrat, sans-serif", fontWeight: 700 },
@@ -867,22 +882,31 @@
       }).join('');
     }
 
-    function fitSubtitle(subtitle) {
-      subtitle.style.removeProperty('--subtitle-font-size');
-      const availableWidth = subtitle.getBoundingClientRect().width - 1;
-      const lines = subtitle.querySelectorAll('.application-subtitle-text');
+    const fittedTextSelector = '.application-subtitle, .application-name:has(.application-title-text)';
+
+    function fitCardText(block) {
+      block.style.removeProperty('--fitted-font-size');
+      const availableWidth = block.getBoundingClientRect().width - 1;
+      const lines = block.querySelectorAll('.application-title-text, .application-subtitle-text');
       const widestLine = Math.max(...Array.from(lines, line => line.getBoundingClientRect().width));
       if (availableWidth > 0 && widestLine > availableWidth) {
-        subtitle.style.setProperty('--subtitle-font-size', `${availableWidth / widestLine}em`);
+        block.style.setProperty('--fitted-font-size', `${availableWidth / widestLine}em`);
       }
     }
 
-    const subtitleObserver = new ResizeObserver(entries => {
-      for (const {target} of entries) fitSubtitle(target);
+    const textObserver = new ResizeObserver(entries => {
+      for (const {target} of entries) fitCardText(target);
+    });
+
+    const headingObserver = new ResizeObserver(entries => {
+      for (const {target, contentRect} of entries) {
+        target.parentElement.style.setProperty('--heading-text-height', `${contentRect.height}px`);
+      }
     });
 
     function render() {
-      subtitleObserver.disconnect();
+      textObserver.disconnect();
+      headingObserver.disconnect();
       const area  = document.getElementById('contentArea');
       const empty = document.getElementById('emptyState');
       Array.from(area.querySelectorAll('.section-block')).forEach(e => e.remove());
@@ -899,6 +923,7 @@
         total += apps.length;
         const section = document.createElement('div');
         section.className = 'section-block';
+        section.dataset.theme = theme.id;
         const head = document.createElement('div');
         head.className = 'section-head';
         head.innerHTML = `<div class="section-dot" style="background:${theme.dot}"></div><h2>${theme.name}</h2><span class="section-count">${apps.length}</span><div class="section-rule" style="background:${theme.gradient}"></div>`;
@@ -921,6 +946,11 @@
           const title = app.titleAccent
             ? app.name.replace(app.titleAccent, `<span class="application-title-accent">${app.titleAccent}</span>`)
             : app.name;
+          const titleMarkup = app.compactTitle
+            ? title.split(/ (?=— )/)
+              .map(line => `<span class="application-title-text">${line}</span>`)
+              .join('<br>')
+            : title;
           const subtitleLines = app.subtitle.split('\n');
           const subtitleMarkup = subtitleLines
             .map(line => `<span class="application-subtitle-text">${line}</span>`)
@@ -931,7 +961,7 @@
                 <img src="./icons/aplicacoes/${app.iconAsset}" alt="" width="40" height="40" decoding="async">
               </div>
               <div class="application-label">
-                <h3 class="application-name">${title}</h3>
+                <h3 class="application-name">${titleMarkup}</h3>
                 <p class="application-subtitle" id="${subtitleId}" title="${subtitleLines.join(' ')}">${subtitleMarkup}</p>
               </div>
             </div>
@@ -948,7 +978,8 @@
             </div>`;
           Object.assign(card.querySelector('.application-name').style, app.titleStyle);
           grid.appendChild(card);
-          subtitleObserver.observe(card.querySelector('.application-subtitle'));
+          card.querySelectorAll(fittedTextSelector).forEach(block => textObserver.observe(block));
+          if (theme.id === 'analysis') headingObserver.observe(card.querySelector('.application-label'));
         });
         section.appendChild(grid);
         area.insertBefore(section, empty);
@@ -981,10 +1012,10 @@
     buildMobileTabs();
     buildTopbarStats();
     render();
-    document.fonts.ready.then(() => document.querySelectorAll('.application-subtitle').forEach(fitSubtitle));
+    document.fonts.ready.then(() => document.querySelectorAll(fittedTextSelector).forEach(fitCardText));
 
     if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js?v=20261211g', { scope: './' }).catch(() => {}); });
+      window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js?v=20261211h', { scope: './' }).catch(() => {}); });
     }
     </script>
   </body>

@@ -1,4 +1,4 @@
-const CACHE_VERSION = "pli-hub-v13";
+const CACHE_VERSION = "pli-hub-v14";
 
 const PRECACHE = [
   "/pli-hub/",
@@ -29,7 +29,10 @@ const PRECACHE = [
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_VERSION).then((cache) => cache.addAll(PRECACHE)),
+    caches.open(CACHE_VERSION).then((cache) => {
+      const requests = PRECACHE.map((url) => new Request(url, { cache: "reload" }));
+      return cache.addAll(requests);
+    }),
   );
   self.skipWaiting();
 });

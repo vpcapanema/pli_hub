@@ -385,6 +385,8 @@
         font-size: var(--subtitle-font-size, 1em);
         letter-spacing: .065em;
       }
+      .application-subtitle:has(br) { line-height: 0; }
+      .application-subtitle:has(br) .application-subtitle-text { line-height: 1.16; }
       .application-subtitle::before {
         content: "";
         display: block;
@@ -982,7 +984,7 @@
     document.fonts.ready.then(() => document.querySelectorAll('.application-subtitle').forEach(fitSubtitle));
 
     if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js?v=20261211f', { scope: './' }).catch(() => {}); });
+      window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js?v=20261211g', { scope: './' }).catch(() => {}); });
     }
     </script>
   </body>

@@ -1,9 +1,13 @@
-<?xml version='1.0' encoding='utf8'?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" stroke="#61ce70" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" color="#61ce70">
-  <path d="M18 8h-5.5A3.5 3.5 0 0 0 9 11.5v29A3.5 3.5 0 0 0 12.5 44h23a3.5 3.5 0 0 0 3.5-3.5v-29A3.5 3.5 0 0 0 35.5 8H30" fill="none" stroke="#61ce70" />
-  <rect x="18" y="4.5" width="12" height="8" rx="2.4" fill="#1c3d59" stroke="#61ce70" />
-  <path d="M15 18h17m-17 5h10" stroke-width="2.3" fill="none" stroke="#61ce70" />
-  <path d="M15 28h13v8H15zm13 2h5.2l2.8 3.3V36h-8" stroke-width="2.35" fill="none" stroke="#fff" />
-  <circle cx="19" cy="37" r="1.9" fill="#1c3d59" stroke-width="1.9" stroke="#61ce70" />
-  <circle cx="32" cy="37" r="1.9" fill="#1c3d59" stroke-width="1.9" stroke="#61ce70" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <mask id="symbol" maskUnits="userSpaceOnUse" x="0" y="0" width="48" height="48">
+    <g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" color="#fff">
+      <path d="M18 8h-5.5A3.5 3.5 0 0 0 9 11.5v29A3.5 3.5 0 0 0 12.5 44h23a3.5 3.5 0 0 0 3.5-3.5v-29A3.5 3.5 0 0 0 35.5 8H30" fill="none" stroke="#fff" />
+      <rect x="18" y="4.5" width="12" height="8" rx="2.4" fill="#000" stroke="#fff" />
+      <path d="M15 18h17m-17 5h10" stroke-width="2.3" fill="none" stroke="#fff" />
+      <path d="M15 28h13v8H15zm13 2h5.2l2.8 3.3V36h-8" stroke-width="2.35" fill="none" stroke="#fff" />
+      <circle cx="19" cy="37" r="1.9" fill="#000" stroke-width="1.9" stroke="#fff" />
+      <circle cx="32" cy="37" r="1.9" fill="#000" stroke-width="1.9" stroke="#fff" />
+    </g>
+  </mask>
+  <rect x="0" y="0" width="48" height="48" fill="#61ce70" mask="url(#symbol)" />
 </svg>

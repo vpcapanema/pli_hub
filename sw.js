@@ -1,4 +1,4 @@
-const CACHE_VERSION = "pli-hub-v14";
+const CACHE_VERSION = "pli-hub-v15";
 
 const PRECACHE = [
   "/pli-hub/",

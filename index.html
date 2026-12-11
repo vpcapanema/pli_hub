@@ -337,11 +337,14 @@
       }
 
       .application-heading {
+        --heading-padding-block: .55rem;
+        flex-shrink: 0;
         display: grid;
         grid-template-columns: fit-content(38%) minmax(0, 1fr);
         align-content: center;
         gap: .5rem;
-        padding: .55rem .65rem;
+        min-height: calc(var(--heading-content-height, 0px) + 2 * var(--heading-padding-block));
+        padding: var(--heading-padding-block) .65rem;
         color: #fff;
         background: var(--card-heading);
       }
@@ -449,20 +452,9 @@
           grid-template-columns: repeat(6, minmax(0, 1fr));
           max-width: 93rem;
         }
-        @supports (grid-template-rows: subgrid) {
-          .application-grid { grid-auto-rows: auto auto 1fr auto; }
-          .application-card {
-            display: grid;
-            grid-row: span 4;
-            grid-template-rows: subgrid;
-            row-gap: 0;
-          }
-        }
-        .application-heading { min-height: 6rem; align-content: start; gap: .4rem; }
+        .application-heading { gap: .4rem; }
         .section-block[data-theme="analysis"] .application-heading {
           grid-template-columns: fit-content(min(38%, 2.5rem)) minmax(0, 1fr);
-          min-height: max(4.65rem, calc(var(--heading-text-height, 0px) + 1.1rem));
-          align-content: center;
         }
         .application-name { font-size: .89rem; }
         .application-results dl { grid-template-columns: minmax(0, 1fr); gap: .28rem; }
@@ -900,7 +892,7 @@
 
     const headingObserver = new ResizeObserver(entries => {
       for (const {target, contentRect} of entries) {
-        target.parentElement.style.setProperty('--heading-text-height', `${contentRect.height}px`);
+        target.parentElement.style.setProperty('--heading-content-height', `${contentRect.height}px`);
       }
     });
 
@@ -979,7 +971,7 @@
           Object.assign(card.querySelector('.application-name').style, app.titleStyle);
           grid.appendChild(card);
           card.querySelectorAll(fittedTextSelector).forEach(block => textObserver.observe(block));
-          if (theme.id === 'analysis') headingObserver.observe(card.querySelector('.application-label'));
+          headingObserver.observe(card.querySelector('.application-label'));
         });
         section.appendChild(grid);
         area.insertBefore(section, empty);
@@ -1015,7 +1007,7 @@
     document.fonts.ready.then(() => document.querySelectorAll(fittedTextSelector).forEach(fitCardText));
 
     if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js?v=20261211h', { scope: './' }).catch(() => {}); });
+      window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js?v=20261211i', { scope: './' }).catch(() => {}); });
     }
     </script>
   </body>

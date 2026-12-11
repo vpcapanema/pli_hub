@@ -336,31 +336,51 @@
         box-shadow: 0 7px 19px rgb(21 58 77 / .10);
       }
 
-      .application-name {
-        margin: 0;
-        display: flex;
+      .application-heading {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
         align-items: center;
-        gap: .5rem;
+        align-content: center;
+        column-gap: .5rem;
+        overflow-wrap: anywhere;
+        min-height: 4.75rem;
         padding: .55rem .65rem;
-        font-size: .97rem;
-        line-height: 1.23;
         color: #fff;
         background: var(--card-heading);
-        text-wrap: wrap;
       }
-      .application-name span { font-synthesis: none; }
-      .application-name .app-mark {
-        flex: none;
+      .application-heading .app-mark {
+        grid-row: span 2;
         display: block;
         width: 2.25rem;
         height: 2.25rem;
         object-fit: contain;
+        border: 1px solid #fff;
         border-radius: .55rem;
       }
-      .application-name .app-mark[src$=".svg"] {
-        padding: .28rem;
-        border: 1px solid #7291a6;
-        border-radius: .55rem;
+      .application-heading .app-mark[src$=".svg"] { padding: .28rem; }
+      .application-name {
+        margin: 0;
+        font-size: .97rem;
+        font-weight: 700;
+        line-height: 1.23;
+        font-synthesis: none;
+      }
+      .application-title-accent { color: #61ce70; }
+      .application-subtitle {
+        margin: 0;
+        color: #bcd3da;
+        font: 500 .72rem/1.32 Montserrat, sans-serif;
+        letter-spacing: .09em;
+        text-transform: uppercase;
+      }
+      .application-subtitle::before {
+        content: "";
+        display: block;
+        width: 1.5rem;
+        height: 2px;
+        margin: .27rem 0;
+        border-radius: 1px;
+        background: #61ce70;
       }
       .application-media { padding: .6rem .65rem 0; }
       .application-image {
@@ -389,15 +409,14 @@
       .application-results dd { margin: .18rem 0 0; color: #415b64; font-size: .72rem; line-height: 1.26; }
 
       .application-grid { grid-auto-rows: 1fr; }
-      .application-grid .application-name { min-height: 4.05rem; font-weight: 700; }
       a.application-card { text-decoration: none; color: inherit; }
       a.application-card:focus-visible { outline: 3px solid #a45e16; outline-offset: 2px; }
       a.application-card:hover, a.application-card:focus-visible {
         border-color: #68ae24;
         box-shadow: 0 12px 32px rgb(21 58 77 / .18);
       }
-      a.application-card:hover .application-name span,
-      a.application-card:focus-visible .application-name span {
+      a.application-card:hover .application-name,
+      a.application-card:focus-visible .application-name {
         text-decoration: underline;
         text-underline-offset: .2em;
       }
@@ -408,14 +427,20 @@
           grid-template-columns: repeat(6, minmax(0, 1fr));
           max-width: 93rem;
         }
-        .application-grid .application-name {
-          min-height: 4.65rem;
-          gap: .4rem;
-          font-size: .89rem;
-          overflow-wrap: anywhere;
+        @supports (grid-template-rows: subgrid) {
+          .application-grid { grid-auto-rows: auto auto 1fr auto; }
+          .application-card {
+            display: grid;
+            grid-row: span 4;
+            grid-template-rows: subgrid;
+            row-gap: 0;
+          }
         }
-        .application-name .app-mark { width: 2rem; height: 2rem; }
-        .application-name .app-mark[src$=".svg"] { padding: .25rem; }
+        .application-heading { min-height: 6rem; align-content: start; column-gap: .4rem; }
+        .application-name { font-size: .89rem; }
+        .application-subtitle { grid-column: 1 / -1; font-size: .65rem; letter-spacing: .065em; }
+        .application-heading .app-mark { grid-row: auto; width: 2rem; height: 2rem; }
+        .application-heading .app-mark[src$=".svg"] { padding: .25rem; }
         .application-results dl { grid-template-columns: minmax(0, 1fr); gap: .28rem; }
         .application-results dl > div { padding: .29rem .38rem; }
       }
@@ -535,7 +560,9 @@
         theme: "major",
         name: "SIGMA-PLI",
         url: "http://56.125.163.194/",
-        iconAsset: "sigma-escuro.png",
+        iconAsset: "sigma-fundo-escuro.png",
+        titleAccent: "PLI",
+        subtitle: "Sistema Integrado de Gestão, Monitoramento e Apoio Técnico ao PLI/SP",
         titleStyle: { fontFamily: "Montserrat, sans-serif", fontWeight: 800 },
         image: "sigma.jpg",
         imageAlt: "Mapa de infraestrutura de transportes no WebGIS do SIGMA-PLI",
@@ -550,7 +577,8 @@
         theme: "major",
         name: "SICARD",
         url: "https://56.125.163.194/sicard/",
-        iconAsset: "sicard-escuro.png",
+        iconAsset: "sicard-fundo-escuro.png",
+        subtitle: "Sistema Inteligente de Cadastro e Ranking de Demandas",
         titleStyle: { fontFamily: "Rawline, sans-serif", fontWeight: 900 },
         image: "sicard.jpg",
         imageAlt: "Portal público do SICARD",
@@ -565,7 +593,9 @@
         theme: "major",
         name: "PLI Smart Router",
         url: "https://56.125.163.194/smart-router/",
-        iconAsset: "router-escuro.png",
+        iconAsset: "router-fundo-escuro.png",
+        titleAccent: "PLI",
+        subtitle: "Rotas e alternativas",
         titleStyle: { fontFamily: "Montserrat, sans-serif", fontWeight: 600, fontStyle: "italic" },
         image: "smart-router.jpg",
         imageAlt: "Mapa com o diagnóstico de sobreposição da rota",
@@ -580,7 +610,9 @@
         theme: "major",
         name: "PLI Reporta",
         url: "https://56.125.163.194/pli-reporta/",
-        iconAsset: "reporta-escuro.png",
+        iconAsset: "reporta-fundo-escuro.png",
+        titleAccent: "PLI",
+        subtitle: "Ocorrências viárias",
         titleStyle: { fontFamily: "Rawline, sans-serif", fontWeight: 700 },
         image: "reporta.jpg",
         imageAlt: "Mapa público de ocorrências e reportes",
@@ -595,7 +627,9 @@
         theme: "major",
         name: "PLI-HazardTrack",
         url: "https://56.125.163.194/pli-hazardtrack/",
-        iconAsset: "hazard-escuro.png",
+        iconAsset: "hazard-fundo-escuro.png",
+        titleAccent: "PLI-",
+        subtitle: "Riscos climáticos na malha",
         titleStyle: { fontFamily: "Montserrat, sans-serif", fontWeight: 800, fontStyle: "italic" },
         image: "hazardtrack.jpg",
         imageAlt: "Mapa de monitoramento no Litoral Norte",
@@ -610,7 +644,9 @@
         theme: "major",
         name: "FAD-Stats 2.0",
         url: "https://56.125.163.194/fad-stats/",
-        iconAsset: "fad-escuro.png",
+        iconAsset: "fad-fundo-escuro.png",
+        titleAccent: "2.0",
+        subtitle: "Distribuições territoriais",
         titleStyle: { fontFamily: "Rawline, sans-serif", fontWeight: 500 },
         image: "fad-stats.jpg",
         imageAlt: "Mapa de produção agrícola por município",
@@ -625,7 +661,9 @@
         theme: "analysis",
         name: "Acidentes Infosiga SP — Análise Exploratória",
         url: "https://56.125.163.194/sigma-apps/infosiga",
-        iconAsset: "infosiga-escuro.png",
+        iconAsset: "infosiga-fundo-escuro.png",
+        titleAccent: "SP",
+        subtitle: "Sinistros de trânsito no estado",
         titleStyle: { fontFamily: "Rawline, sans-serif", fontWeight: 800 },
         image: "infosiga.jpg",
         imageAlt: "Painel geográfico de sinistros da base Infosiga",
@@ -640,7 +678,9 @@
         theme: "analysis",
         name: "Acidentes DER/SP — Análise Exploratória",
         url: "https://56.125.163.194/sigma-apps/acidentes-der",
-        iconAsset: "der-escuro.png",
+        iconAsset: "der-fundo-escuro.png",
+        titleAccent: "SP",
+        subtitle: "Rede rodoviária estadual",
         titleStyle: { fontFamily: "Montserrat, sans-serif", fontWeight: 700 },
         image: "acidentes-der.jpg",
         imageAlt: "Painel de sinistros nas rodovias estaduais",
@@ -653,9 +693,11 @@
       },
       {
         theme: "analysis",
-        name: "Densidade Malha SP",
+        name: "Densidade da Malha Rodoviária - SP",
         url: "https://56.125.163.194/sigma-apps/densidade-malha",
-        iconAsset: "densidade-escuro.png",
+        iconAsset: "densidade-fundo-escuro.png",
+        titleAccent: "SP",
+        subtitle: "Extensão por área e população",
         titleStyle: { fontFamily: "Rawline, sans-serif", fontWeight: 600 },
         image: "densidade.jpg",
         imageAlt: "Mapa de densidade rodoviária por município",
@@ -671,6 +713,8 @@
         name: "Mídia PLI-SP 2050",
         url: "https://56.125.163.194/midia/",
         iconAsset: "midia.svg",
+        titleAccent: "PLI-SP 2050",
+        subtitle: "Apresentações, vídeos e guias",
         image: "midia.jpg",
         imageAlt: "Página inicial do acervo de mídia do PLI-SP 2050",
         category: "Acervo e divulgação",
@@ -684,7 +728,9 @@
         theme: "tools",
         name: "Calculadora de Aderência de Indicadores 2.0",
         url: "https://56.125.163.194/sigma-apps/calculadora-aderencia",
-        iconAsset: "aderencia-escuro.png",
+        iconAsset: "aderencia-fundo-escuro.png",
+        titleAccent: "2.0",
+        subtitle: "Avaliação de indicadores",
         titleStyle: { fontFamily: "Montserrat, sans-serif", fontWeight: 500 },
         image: "aderencia.jpg",
         imageAlt: "Resultado da avaliação metodológica de um indicador",
@@ -699,7 +745,9 @@
         theme: "tools",
         name: "AHP Tool Calculator",
         url: "https://56.125.163.194/sigma-apps/ahp",
-        iconAsset: "ahp-escuro.png",
+        iconAsset: "ahp-fundo-escuro.png",
+        titleAccent: "AHP",
+        subtitle: "Análise hierárquica",
         titleStyle: { fontFamily: "Montserrat, sans-serif", fontWeight: 700, fontStyle: "italic" },
         image: "ahp.jpg",
         imageAlt: "Formulário de comparações pareadas na calculadora AHP",
@@ -714,7 +762,9 @@
         theme: "tools",
         name: "Quociente Vocacional — PLI/SP",
         url: "https://56.125.163.194/shiny/qv/",
-        iconAsset: "qv-escuro.png",
+        iconAsset: "qv-fundo-escuro.png",
+        titleAccent: "PLI/SP",
+        subtitle: "Especialização econômica",
         titleStyle: { fontFamily: "Rawline, sans-serif", fontWeight: 400 },
         image: "quociente.jpg",
         imageAlt: "Resultados de especialização relativa por atividade econômica",
@@ -729,7 +779,8 @@
         theme: "tools",
         name: "Formulário de Entrevista com Embarcadores",
         url: "https://56.125.163.194/sigma-apps/formulario-embarcadores",
-        iconAsset: "embarcadores-escuro.png",
+        iconAsset: "embarcadores-fundo-escuro.png",
+        subtitle: "Pesquisa com o setor de cargas",
         titleStyle: { fontFamily: "Montserrat, sans-serif", fontWeight: 600 },
         image: "embarcadores.jpg",
         imageAlt: "Tela de preenchimento da origem e do destino de uma viagem",
@@ -839,11 +890,15 @@
           const resources = app.resources.map(([title, description]) =>
             `<div><dt>${title}</dt><dd>${description}</dd></div>`
           ).join('');
+          const title = app.titleAccent
+            ? app.name.replace(app.titleAccent, `<span class="application-title-accent">${app.titleAccent}</span>`)
+            : app.name;
           card.innerHTML = `
-            <h3 class="application-name">
-              <img class="app-mark" src="./icons/aplicacoes/${app.iconAsset}" alt="" width="40" height="40" decoding="async">
-              <span>${app.name}</span>
-            </h3>
+            <div class="application-heading">
+              <img class="app-mark" src="./icons/aplicacoes/${app.iconAsset}" alt="" width="36" height="36" decoding="async">
+              <h3 class="application-name">${title}</h3>
+              <p class="application-subtitle">${app.subtitle}</p>
+            </div>
             <div class="application-media">
               <img class="application-image" src="./imagens/aplicacoes/${app.image}" alt="${app.imageAlt}" width="720" height="405" loading="lazy" decoding="async">
             </div>
@@ -855,7 +910,7 @@
               <h4>Recursos para a análise</h4>
               <dl>${resources}</dl>
             </div>`;
-          Object.assign(card.querySelector('.application-name span').style, app.titleStyle);
+          Object.assign(card.querySelector('.application-name').style, app.titleStyle);
           grid.appendChild(card);
         });
         section.appendChild(grid);
@@ -891,7 +946,7 @@
     render();
 
     if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js?v=20261211', { scope: './' }).catch(() => {}); });
+      window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js?v=20261211b', { scope: './' }).catch(() => {}); });
     }
     </script>
   </body>
